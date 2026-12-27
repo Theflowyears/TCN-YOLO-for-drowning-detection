@@ -1,0 +1,81 @@
+{
+  "detector": {
+    "path": "outputs/train/maritime_synbase_r1_adapted/weights/best.pt",
+    "sha256": "e95fe5fb5023628d6943bebabe951120654ab078a2bda6e78a1e592d111e63a9"
+  },
+  "temporal": {
+    "path": "outputs/joint/maritime_pretraining/tcn_role_surface.pth",
+    "sha256": "c623277fbc7e63504880ed7ae7f5902937662f2d5410d8cb4d99611015d68665"
+  },
+  "stride": 1,
+  "sample_hz": 10,
+  "imgsz": 768,
+  "tiled": true,
+  "tile_grid": 2,
+  "confidence": 0.18,
+  "tracking_confidence": 0.06,
+  "cooperative": true,
+  "approach_gate": false,
+  "aerial_temporal": {
+    "path": "outputs/joint/maritime_pretraining/tcn_relative_aerial.pth",
+    "sha256": "e1254369b78ea812e4576ee90bc945ca0785ca3620b6dfc439f0e583df48187b"
+  },
+  "fusion_weight": null,
+  "frame_score_weight": null,
+  "detector_temperature": 1.0,
+  "detector_class_aware": false,
+  "min_observed_frames": 3,
+  "min_credit": 7.0,
+  "cooldown": 8,
+  "review_weights": {
+    "path": "../drone-rescue-detection/weights/pretrained/yolo11s.pt",
+    "sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5"
+  },
+  "pose_weights": {
+    "path": "weights/pretrained/yolo11n-pose.onnx",
+    "sha256": "93e2866b0ce678f99b4dd88af0c12e9ea2edf079a361dc2ecbc6226b77ff6408"
+  },
+  "threshold": 0.92,
+  "max_false_alerts_per_minute": 1.0,
+  "manifest_sha256": "7ed13693aba35c0a43d51eed5bd3d5b4c13a7da4a3e5c34fcb9237272e430a6c",
+  "max_age": 14,
+  "batch_size": 6,
+  "seen_groups": [
+    "dvids:927078",
+    "dvids:954300",
+    "dvids:985960",
+    "dvids:bristol_bay_2014",
+    "dvids:calaboza_2017",
+    "dvids:dillard_san_francisco_bay_2023",
+    "dvids:gerald_ford_2017",
+    "dvids:oregon_inlet_surf_2017",
+    "dvids:s3t_pool_series",
+    "dvids:san_diego_heli_2015",
+    "dvids:san_pedro_fleetweek_2025",
+    "dvids:uss_princeton_guam_2020",
+    "dvids:water_hoist_2026",
+    "dvids:yuma_swiftwater_2023",
+    "mobdrone:publisher_test_day"
+  ],
+  "seen_digests": [
+    "082140f7fabec3ad611a2b9d10ff528e7110768a6526b69b9d3afa234b7f37fe",
+    "0832b140afb8be8161b607ec8fc5886bee628c4649ea9e5747b2200e88af3b55",
+    "0ad6b650b1d9575f10ff7e164c84979d1bc91583c77933ead8513e2dc9f3da45",
+    "0fbc4ed95bd4930cec2ed9b14b7c533bf43db2fea7d3ab9611102032447eb070",
+    "198aff7da92563df044ab6ad76fc21cf0c387818db572042e3cbbc8af82b0f01",
+    "1e21ddc83a9a91a1f12e5c91110d724e6acf18e88b1cdafb7a93e9539e3db796",
+    "2851a1c8f179e32f6ad6ced494e6ea327a212aba22eb56829daba0305a8298c1",
+    "3124d934c5f141e55d3bd13ea44518166f96f8560db061d5ebc7d0c9db72ed0c",
+    "3ae3518efff9fdbba512dcb35e0d4e097f9feda1233e09fa5138e2f7ef9ea694",
+    "64a9296886829ed1e70d3ff6c7829d6acb904bc694a9c0ed948abe9223bb6411",
+    "684000e3377fd102f5e1b90f768529434f84b465b2f91e9eb0f78d11551ba539",
+    "c4f35b58594ada928b30601a3f6313844045c48f4af75a50f1b180ae2960c1d0",
+    "cbcfd960b2cc4ac99ada77b418e970789f5cf1f0e5897a279fc134056c5fd7d8",
+    "cf8a769fe55b01a975c6ce355735db5b0b8d30043f41aed64a1aa6099c08786f",
+    "d0c5fc14995b998d737254ffba1484925162fed5fa7234cfd2b3052f7f979020",
+    "d178476856b79767657d97f0e3f9da92855c81c71c80a387b602bea5bea6ca87",
+    "d3993367015c51ab52cba2e52bdd1216d1cea760d73dfcd89eaa216ec3bdeb03",
+    "ddee1093c1320f34757b40b731b06948aa239f2e9d096df4fff5cbc415368d27",
+    "eb3e1d4d67bdb40b1a7307c8831e4e9976a5f55b6dc7e45a49a9e059e3a0580f"
+  ]
+}

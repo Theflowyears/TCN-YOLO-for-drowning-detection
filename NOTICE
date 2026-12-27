@@ -1,0 +1,17 @@
+Drone Water-Rescue Detection Research Repository (drone-rescue-rewrite)
+Copyright (c) 2026 Project Authors
+
+This repository is a research prototype. It is NOT a certified life-safety or
+operational rescue confirmation system.
+
+Third-Party Notices
+-------------------
+This project depends on third-party open-source packages and datasets with
+separate license obligations, including copyleft software (Ultralytics AGPL-3.0)
+and LGPL-3.0 research components. See THIRD_PARTY_LICENSES.md for details.
+
+Privacy & Media Notice
+----------------------
+Raw third-party and user-supplied drowning accident videos, identifiable faces,
+and derived video frames are strictly excluded from version control and are NOT
+redistributed with this repository or its associated publications.

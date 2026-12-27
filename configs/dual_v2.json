@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "architecture": "independent_motion_video",
+  "diagnostic_only": true,
+  "policy": {
+    "yellow": 0.6,
+    "solo": 0.85,
+    "fast": 0.8,
+    "weight": 0.7,
+    "votes": 8
+  },
+  "sample_hz": 10,
+  "motion": {
+    "detector": {
+      "path": "outputs/experiments/joint_1216/yolo26m_v8_dual768_s2/detector/weights/best_o2m.pt",
+      "sha256": "464ae1f7d36a19bcd4ef7cd437b46ee836d044e88e008570e426918b1d6b313d"
+    },
+    "temporal": {
+      "path": "outputs/experiments/dual_v2/surface.pth",
+      "sha256": "4822e6e10efd3390c637eae3129f5cdd1daf5e0636e1b86396b4378226ff3f69"
+    },
+    "aerial": {
+      "path": "outputs/experiments/dual_v2/aerial.pth",
+      "sha256": "390055de113c291ce73af44f4e5d0adc6474cbc5781fb1b49b659e1a4358ee8e"
+    },
+    "review": {
+      "path": "../drone-rescue-detection/weights/pretrained/yolo11s.pt",
+      "sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5"
+    },
+    "pose": {
+      "path": "weights/pretrained/yolo11n-pose.onnx",
+      "sha256": "93e2866b0ce678f99b4dd88af0c12e9ea2edf079a361dc2ecbc6226b77ff6408"
+    },
+    "vessel": {
+      "path": "weights/pretrained/yolo26m.pt",
+      "sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
+    }
+  },
+  "semantic": {
+    "detector": {
+      "path": "outputs/experiments/joint_1216/yolov8m_v8_reviewer/detector/weights/best.pt",
+      "sha256": "f16574573edac54b9ca5741cafb116a3ddf82fb2dac2a7eb47c10049ca32fc8c"
+    },
+    "temporal": {
+      "path": "outputs/experiments/dual_v2/shared.pth",
+      "sha256": "192b06018c00001d3cbb225e8b4d4bbf3ae6b603c27ecad15770cce7cd3ebe9c"
+    },
+    "backbones": {
+      "swin3d_t-7615ae03.pth": "7615ae035996b65eb38dad437ae533d2dfcd36f9f89d28c0f0fa7bfb8e6b3130",
+      "r2plus1d_18-91a641e6.pth": "91a641e6c2ab531d1aca5f4321b4d802ec5c3babc15df855cdb6e39c6a1107c8"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# 掩码 TCN 训练配置模板（Task 7-11）。值为脚手架默认，实现时以任务 brief 为准。
+model:
+  in_dim: 1280          # YOLO 特征维度
+  hidden: 256
+  kernel_size: 3
+  dilations: [1, 2, 4]     # C-7：3 残差块×2 层 k=3 → RF=29 > T=16 可接受；消融组 [1,2] 见 Task 23
+  groups_target: 8         # GroupNorm（Task 7，_pick_groups 选可整除组数）
+  dropout: 0.1
+  num_classes: 2           # 溺水二分类头
+
+loss:                      # Task 9：EFL 公式已预审（见 src/drone_rescue/temporal/losses.py）
+  g1: 1
+  g2: 1                    # gamma 限正整数：负底数分数次幂出 NaN
+  eps: 1.0e-7
+  frame_weight: 0.3        # window 头 + frame 头多任务权重
+
+train:
+  batch_size: 16
+  epochs: 60
+  folds: 5
+  fold_param_averaging: true  # Task 11：删全集重训（原 train.py:237-239），改折参数平均出部署权重
+  seed: 42

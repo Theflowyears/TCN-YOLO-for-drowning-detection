@@ -1,0 +1,3149 @@
+{
+  "schema_version": "dual_v10_plus_synergy_subm_fix_v1",
+  "generated_at": "2026-12-25T17:57:46.812931+00:00",
+  "oof_strict": true,
+  "thresholds_tuned": false,
+  "r6_r8_arms": {
+    "E0_baseline_coupled": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 588,
+          "false_per_minute": 73.819,
+          "wrong_target": 214,
+          "outside": 374,
+          "duplicate": 144
+        },
+        "red": {
+          "hits": 6,
+          "events": 11,
+          "recall": 0.5455,
+          "false_alerts": 53,
+          "false_per_minute": 6.654,
+          "wrong_target": 17,
+          "outside": 36,
+          "duplicate": 9
+        }
+      },
+      "tier1_double_unseen_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 276,
+          "false_per_minute": 103.414,
+          "wrong_target": 85,
+          "outside": 191,
+          "duplicate": 50
+        },
+        "red": {
+          "hits": 1,
+          "events": 6,
+          "recall": 0.1667,
+          "false_alerts": 15,
+          "false_per_minute": 5.62,
+          "wrong_target": 2,
+          "outside": 13,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "duration_min": 4.2,
+        "yellow_fa": 96,
+        "yellow_fa_per_min": 22.863,
+        "red_fa": 7,
+        "red_fa_per_min": 1.667,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 6,
+        "tier1_events": 6,
+        "tier1_yellow_hits": 6,
+        "tier1_red_hits": 1,
+        "median_yellow_latency_s": 1.27,
+        "median_red_latency_s": 15.08
+      },
+      "diagnostics": {
+        "decoupled_frames": 0,
+        "passive_dual_frames": 0,
+        "confinement_progressing_obs": 0,
+        "yellow_by_reason": {
+          "video_review": 398,
+          "motion": 345
+        },
+        "red_by_reason": {
+          "persistent_motion": 48,
+          "agreement": 20
+        },
+        "submersion_stats": {}
+      },
+      "per_video": {
+        "ud_04": {
+          "tier": "double_unseen",
+          "duration_s": 65.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 42,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.9
+            }
+          ]
+        },
+        "ud_09": {
+          "tier": "double_unseen",
+          "duration_s": 33.23,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 49,
+          "red_fa": 4,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.6
+            }
+          ]
+        },
+        "ud_12": {
+          "tier": "double_unseen",
+          "duration_s": 51.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 2,
+          "red_hits": 0,
+          "yellow_fa": 97,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.6
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.3
+            }
+          ]
+        },
+        "ub7_07": {
+          "tier": "double_unseen",
+          "duration_s": 38.87,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 44,
+          "red_fa": 7,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub7_08": {
+          "tier": "double_unseen",
+          "duration_s": 80.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 44,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 14.13,
+              "yellow_latency_s": 2.33
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.42
+            }
+          ]
+        },
+        "ub7_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 165.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 37,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 15.0,
+              "yellow_latency_s": 2.13
+            }
+          ]
+        },
+        "ud_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 68.32,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 171,
+          "red_fa": 29,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 8.17,
+              "yellow_latency_s": 1.27
+            }
+          ]
+        },
+        "ud_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 119.99,
+          "is_pure_negative": false,
+          "events": 3,
+          "yellow_hits": 3,
+          "red_hits": 3,
+          "yellow_fa": 52,
+          "red_fa": 7,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 32.42,
+              "yellow_latency_s": 23.33
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 37.05,
+              "yellow_latency_s": 3.96
+            },
+            {
+              "track": "T3",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 15.16,
+              "yellow_latency_s": 2.14
+            }
+          ]
+        },
+        "ub7_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 70.0,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 20,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_01": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 38.21,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 3,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_02": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 61.6,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 10,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_05": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 20.37,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_06": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 22.9,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 13,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        }
+      }
+    },
+    "E1_decouple_only": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 588,
+          "false_per_minute": 73.819,
+          "wrong_target": 214,
+          "outside": 374,
+          "duplicate": 144
+        },
+        "red": {
+          "hits": 7,
+          "events": 11,
+          "recall": 0.6364,
+          "false_alerts": 55,
+          "false_per_minute": 6.905,
+          "wrong_target": 19,
+          "outside": 36,
+          "duplicate": 9
+        }
+      },
+      "tier1_double_unseen_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 276,
+          "false_per_minute": 103.414,
+          "wrong_target": 85,
+          "outside": 191,
+          "duplicate": 50
+        },
+        "red": {
+          "hits": 2,
+          "events": 6,
+          "recall": 0.3333,
+          "false_alerts": 16,
+          "false_per_minute": 5.995,
+          "wrong_target": 3,
+          "outside": 13,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "duration_min": 4.2,
+        "yellow_fa": 96,
+        "yellow_fa_per_min": 22.863,
+        "red_fa": 7,
+        "red_fa_per_min": 1.667,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 7,
+        "tier1_events": 6,
+        "tier1_yellow_hits": 6,
+        "tier1_red_hits": 2,
+        "median_yellow_latency_s": 1.27,
+        "median_red_latency_s": 15.0
+      },
+      "diagnostics": {
+        "decoupled_frames": 732,
+        "passive_dual_frames": 0,
+        "confinement_progressing_obs": 0,
+        "yellow_by_reason": {
+          "video_review": 398,
+          "motion": 345
+        },
+        "red_by_reason": {
+          "persistent_motion": 47,
+          "agreement": 24
+        },
+        "submersion_stats": {}
+      },
+      "per_video": {
+        "ud_04": {
+          "tier": "double_unseen",
+          "duration_s": 65.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 42,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.9
+            }
+          ]
+        },
+        "ud_09": {
+          "tier": "double_unseen",
+          "duration_s": 33.23,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 49,
+          "red_fa": 4,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 1.0,
+              "yellow_latency_s": 0.6
+            }
+          ]
+        },
+        "ud_12": {
+          "tier": "double_unseen",
+          "duration_s": 51.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 2,
+          "red_hits": 0,
+          "yellow_fa": 97,
+          "red_fa": 4,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.6
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.3
+            }
+          ]
+        },
+        "ub7_07": {
+          "tier": "double_unseen",
+          "duration_s": 38.87,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 44,
+          "red_fa": 7,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub7_08": {
+          "tier": "double_unseen",
+          "duration_s": 80.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 44,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 14.13,
+              "yellow_latency_s": 2.33
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.42
+            }
+          ]
+        },
+        "ub7_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 165.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 37,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 15.0,
+              "yellow_latency_s": 2.13
+            }
+          ]
+        },
+        "ud_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 68.32,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 171,
+          "red_fa": 30,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 8.17,
+              "yellow_latency_s": 1.27
+            }
+          ]
+        },
+        "ud_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 119.99,
+          "is_pure_negative": false,
+          "events": 3,
+          "yellow_hits": 3,
+          "red_hits": 3,
+          "yellow_fa": 52,
+          "red_fa": 7,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 32.42,
+              "yellow_latency_s": 23.33
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 37.05,
+              "yellow_latency_s": 3.96
+            },
+            {
+              "track": "T3",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 15.16,
+              "yellow_latency_s": 2.14
+            }
+          ]
+        },
+        "ub7_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 70.0,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 20,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_01": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 38.21,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 3,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_02": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 61.6,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 10,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_05": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 20.37,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_06": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 22.9,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 13,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        }
+      }
+    },
+    "E3_decouple_cv_conf_subm_v2": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 578,
+          "false_per_minute": 72.563,
+          "wrong_target": 215,
+          "outside": 363,
+          "duplicate": 138
+        },
+        "red": {
+          "hits": 5,
+          "events": 11,
+          "recall": 0.4545,
+          "false_alerts": 23,
+          "false_per_minute": 2.887,
+          "wrong_target": 8,
+          "outside": 15,
+          "duplicate": 3
+        }
+      },
+      "tier1_double_unseen_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 265,
+          "false_per_minute": 99.292,
+          "wrong_target": 83,
+          "outside": 182,
+          "duplicate": 50
+        },
+        "red": {
+          "hits": 1,
+          "events": 6,
+          "recall": 0.1667,
+          "false_alerts": 3,
+          "false_per_minute": 1.124,
+          "wrong_target": 1,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "duration_min": 4.2,
+        "yellow_fa": 88,
+        "yellow_fa_per_min": 20.957,
+        "red_fa": 1,
+        "red_fa_per_min": 0.238,
+        "submersion_yellow_fa": 1,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 5,
+        "tier1_events": 6,
+        "tier1_yellow_hits": 6,
+        "tier1_red_hits": 1,
+        "median_yellow_latency_s": 0.9,
+        "median_red_latency_s": 15.0
+      },
+      "diagnostics": {
+        "decoupled_frames": 732,
+        "passive_dual_frames": 0,
+        "confinement_progressing_obs": 2392,
+        "yellow_by_reason": {
+          "video_review": 404,
+          "motion": 320,
+          "submersion_watch": 5,
+          "anomaly_review": 3
+        },
+        "red_by_reason": {
+          "persistent_motion": 21,
+          "agreement": 10
+        },
+        "submersion_stats": {
+          "armed": 597,
+          "resurfaced_dive": 591,
+          "fov_exited": 0,
+          "border_exit": 94,
+          "vessel_exit": 1,
+          "short_track_ignored": 1183,
+          "yellow_alerts": 5,
+          "red_alerts": 0
+        }
+      },
+      "per_video": {
+        "ud_04": {
+          "tier": "double_unseen",
+          "duration_s": 65.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 42,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 47,
+            "resurfaced_dive": 47,
+            "fov_exited": 0,
+            "border_exit": 19,
+            "vessel_exit": 0,
+            "short_track_ignored": 119,
+            "yellow_alerts": 1,
+            "red_alerts": 0
+          },
+          "submersion_events": [
+            {
+              "frame": 1542,
+              "track": "A:272",
+              "event": "A:272@submersion@1062",
+              "level": "yellow",
+              "reason": "submersion_watch",
+              "submersion_mode": "calm_dive_watch",
+              "submerged_seconds": 16.0,
+              "projected_point": [
+                0.0862,
+                0.5778
+              ],
+              "traceback": {
+                "samples": 26,
+                "start_time": 32.5,
+                "end_time": 35.4,
+                "peak_risk": 0.1637,
+                "peak_action": 0.0918
+              }
+            }
+          ],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.9
+            }
+          ]
+        },
+        "ud_09": {
+          "tier": "double_unseen",
+          "duration_s": 33.23,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 49,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 52,
+            "resurfaced_dive": 51,
+            "fov_exited": 0,
+            "border_exit": 12,
+            "vessel_exit": 0,
+            "short_track_ignored": 187,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 1.2,
+              "yellow_latency_s": 0.6
+            }
+          ]
+        },
+        "ud_12": {
+          "tier": "double_unseen",
+          "duration_s": 51.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 2,
+          "red_hits": 0,
+          "yellow_fa": 96,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 48,
+            "resurfaced_dive": 46,
+            "fov_exited": 0,
+            "border_exit": 1,
+            "vessel_exit": 0,
+            "short_track_ignored": 46,
+            "yellow_alerts": 1,
+            "red_alerts": 0
+          },
+          "submersion_events": [
+            {
+              "frame": 1455,
+              "track": "A:96",
+              "event": "A:96@submersion@1245",
+              "level": "yellow",
+              "reason": "submersion_watch",
+              "submersion_mode": "distress_traceback",
+              "submerged_seconds": 7.0,
+              "projected_point": [
+                0.4644,
+                0.334
+              ],
+              "traceback": {
+                "samples": 21,
+                "start_time": 39.5,
+                "end_time": 41.5,
+                "peak_risk": 0.0,
+                "peak_action": 0.8584
+              }
+            }
+          ],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.7
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.4
+            }
+          ]
+        },
+        "ub7_07": {
+          "tier": "double_unseen",
+          "duration_s": 38.87,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 37,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 41,
+            "resurfaced_dive": 40,
+            "fov_exited": 0,
+            "border_exit": 13,
+            "vessel_exit": 1,
+            "short_track_ignored": 73,
+            "yellow_alerts": 1,
+            "red_alerts": 0
+          },
+          "submersion_events": [
+            {
+              "frame": 750,
+              "track": "B:44",
+              "event": "B:44@submersion@537",
+              "level": "yellow",
+              "reason": "submersion_watch",
+              "submersion_mode": "distress_traceback",
+              "submerged_seconds": 7.1,
+              "projected_point": [
+                0.0665,
+                0.3399
+              ],
+              "traceback": {
+                "samples": 19,
+                "start_time": 14.6,
+                "end_time": 17.9,
+                "peak_risk": 0.8295,
+                "peak_action": 0.8295
+              }
+            }
+          ],
+          "event_details": []
+        },
+        "ub7_08": {
+          "tier": "double_unseen",
+          "duration_s": 80.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 2,
+          "red_hits": 0,
+          "yellow_fa": 41,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 2,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 52,
+            "resurfaced_dive": 52,
+            "fov_exited": 0,
+            "border_exit": 2,
+            "vessel_exit": 0,
+            "short_track_ignored": 171,
+            "yellow_alerts": 2,
+            "red_alerts": 0
+          },
+          "submersion_events": [
+            {
+              "frame": 1026,
+              "track": "B:15",
+              "event": "B:15@submersion@606",
+              "level": "yellow",
+              "reason": "submersion_watch",
+              "submersion_mode": "distress_traceback",
+              "submerged_seconds": 7.0,
+              "projected_point": [
+                0.1434,
+                0.3928
+              ],
+              "traceback": {
+                "samples": 20,
+                "start_time": 8.2,
+                "end_time": 10.1,
+                "peak_risk": 0.946,
+                "peak_action": 0.946
+              }
+            },
+            {
+              "frame": 1890,
+              "track": "B:54",
+              "event": "B:54@submersion@1470",
+              "level": "yellow",
+              "reason": "submersion_watch",
+              "submersion_mode": "distress_traceback",
+              "submerged_seconds": 7.0,
+              "projected_point": [
+                0.2608,
+                0.3285
+              ],
+              "traceback": {
+                "samples": 24,
+                "start_time": 22.1,
+                "end_time": 24.5,
+                "peak_risk": 0.9803,
+                "peak_action": 0.9803
+              }
+            }
+          ],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 2.33
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.42
+            }
+          ]
+        },
+        "ub7_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 165.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 37,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 69,
+            "resurfaced_dive": 69,
+            "fov_exited": 0,
+            "border_exit": 0,
+            "vessel_exit": 0,
+            "short_track_ignored": 68,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 15.0,
+              "yellow_latency_s": 2.13
+            }
+          ]
+        },
+        "ud_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 68.32,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 173,
+          "red_fa": 18,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 85,
+            "resurfaced_dive": 84,
+            "fov_exited": 0,
+            "border_exit": 27,
+            "vessel_exit": 0,
+            "short_track_ignored": 165,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 14.97,
+              "yellow_latency_s": 1.27
+            }
+          ]
+        },
+        "ud_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 119.99,
+          "is_pure_negative": false,
+          "events": 3,
+          "yellow_hits": 3,
+          "red_hits": 2,
+          "yellow_fa": 52,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 112,
+            "resurfaced_dive": 112,
+            "fov_exited": 0,
+            "border_exit": 20,
+            "vessel_exit": 0,
+            "short_track_ignored": 135,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 32.42,
+              "yellow_latency_s": 23.33
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.18
+            },
+            {
+              "track": "T3",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 18.35,
+              "yellow_latency_s": 4.46
+            }
+          ]
+        },
+        "ub7_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 70.0,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 19,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 24,
+            "resurfaced_dive": 24,
+            "fov_exited": 0,
+            "border_exit": 0,
+            "vessel_exit": 0,
+            "short_track_ignored": 63,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_01": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 38.21,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 3,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 10,
+            "resurfaced_dive": 10,
+            "fov_exited": 0,
+            "border_exit": 0,
+            "vessel_exit": 0,
+            "short_track_ignored": 7,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_02": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 61.6,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 10,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 37,
+            "resurfaced_dive": 37,
+            "fov_exited": 0,
+            "border_exit": 0,
+            "vessel_exit": 0,
+            "short_track_ignored": 103,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_05": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 20.37,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 10,
+            "resurfaced_dive": 9,
+            "fov_exited": 0,
+            "border_exit": 0,
+            "vessel_exit": 0,
+            "short_track_ignored": 19,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_06": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 22.9,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 13,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 10,
+            "resurfaced_dive": 10,
+            "fov_exited": 0,
+            "border_exit": 0,
+            "vessel_exit": 0,
+            "short_track_ignored": 27,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": []
+        }
+      }
+    },
+    "E6_synergy_passive_no_subm": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 572,
+          "false_per_minute": 71.81,
+          "wrong_target": 213,
+          "outside": 359,
+          "duplicate": 138
+        },
+        "red": {
+          "hits": 8,
+          "events": 11,
+          "recall": 0.7273,
+          "false_alerts": 43,
+          "false_per_minute": 5.398,
+          "wrong_target": 18,
+          "outside": 25,
+          "duplicate": 5
+        }
+      },
+      "tier1_double_unseen_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 260,
+          "false_per_minute": 97.419,
+          "wrong_target": 82,
+          "outside": 178,
+          "duplicate": 50
+        },
+        "red": {
+          "hits": 4,
+          "events": 6,
+          "recall": 0.6667,
+          "false_alerts": 13,
+          "false_per_minute": 4.871,
+          "wrong_target": 7,
+          "outside": 6,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "duration_min": 4.2,
+        "yellow_fa": 88,
+        "yellow_fa_per_min": 20.957,
+        "red_fa": 1,
+        "red_fa_per_min": 0.238,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 8,
+        "tier1_events": 6,
+        "tier1_yellow_hits": 6,
+        "tier1_red_hits": 4,
+        "median_yellow_latency_s": 0.9,
+        "median_red_latency_s": 15.71
+      },
+      "diagnostics": {
+        "decoupled_frames": 732,
+        "passive_dual_frames": 898,
+        "confinement_progressing_obs": 2392,
+        "yellow_by_reason": {
+          "video_review": 398,
+          "motion": 320,
+          "anomaly_review": 3
+        },
+        "red_by_reason": {
+          "persistent_motion": 21,
+          "passive_dual_confirm": 25,
+          "agreement": 10
+        },
+        "submersion_stats": {}
+      },
+      "per_video": {
+        "ud_04": {
+          "tier": "double_unseen",
+          "duration_s": 65.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 42,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 20.7,
+              "yellow_latency_s": 0.9
+            }
+          ]
+        },
+        "ud_09": {
+          "tier": "double_unseen",
+          "duration_s": 33.23,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 48,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 1.2,
+              "yellow_latency_s": 0.6
+            }
+          ]
+        },
+        "ud_12": {
+          "tier": "double_unseen",
+          "duration_s": 51.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 92,
+          "red_fa": 7,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 11.8,
+              "yellow_latency_s": 0.7
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.4
+            }
+          ]
+        },
+        "ub7_07": {
+          "tier": "double_unseen",
+          "duration_s": 38.87,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 37,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub7_08": {
+          "tier": "double_unseen",
+          "duration_s": 80.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 41,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 16.43,
+              "yellow_latency_s": 2.33
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.42
+            }
+          ]
+        },
+        "ub7_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 165.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 37,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 15.0,
+              "yellow_latency_s": 2.13
+            }
+          ]
+        },
+        "ud_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 68.32,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 172,
+          "red_fa": 27,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 14.97,
+              "yellow_latency_s": 1.27
+            }
+          ]
+        },
+        "ud_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 119.99,
+          "is_pure_negative": false,
+          "events": 3,
+          "yellow_hits": 3,
+          "red_hits": 2,
+          "yellow_fa": 52,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 32.42,
+              "yellow_latency_s": 23.33
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.18
+            },
+            {
+              "track": "T3",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 18.35,
+              "yellow_latency_s": 4.46
+            }
+          ]
+        },
+        "ub7_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 70.0,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 19,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_01": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 38.21,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 3,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_02": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 61.6,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 10,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_05": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 20.37,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_06": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 22.9,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 13,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        }
+      }
+    },
+    "E7_full_v10_plus": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 572,
+          "false_per_minute": 71.81,
+          "wrong_target": 213,
+          "outside": 359,
+          "duplicate": 138
+        },
+        "red": {
+          "hits": 8,
+          "events": 11,
+          "recall": 0.7273,
+          "false_alerts": 43,
+          "false_per_minute": 5.398,
+          "wrong_target": 18,
+          "outside": 25,
+          "duplicate": 5
+        }
+      },
+      "tier1_double_unseen_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 260,
+          "false_per_minute": 97.419,
+          "wrong_target": 82,
+          "outside": 178,
+          "duplicate": 50
+        },
+        "red": {
+          "hits": 4,
+          "events": 6,
+          "recall": 0.6667,
+          "false_alerts": 13,
+          "false_per_minute": 4.871,
+          "wrong_target": 7,
+          "outside": 6,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "duration_min": 4.2,
+        "yellow_fa": 88,
+        "yellow_fa_per_min": 20.957,
+        "red_fa": 1,
+        "red_fa_per_min": 0.238,
+        "submersion_yellow_fa": 1,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 8,
+        "tier1_events": 6,
+        "tier1_yellow_hits": 6,
+        "tier1_red_hits": 4,
+        "median_yellow_latency_s": 0.9,
+        "median_red_latency_s": 15.71
+      },
+      "diagnostics": {
+        "decoupled_frames": 732,
+        "passive_dual_frames": 898,
+        "confinement_progressing_obs": 2392,
+        "yellow_by_reason": {
+          "video_review": 398,
+          "motion": 320,
+          "submersion_watch": 5,
+          "anomaly_review": 3
+        },
+        "red_by_reason": {
+          "persistent_motion": 21,
+          "passive_dual_confirm": 25,
+          "agreement": 10
+        },
+        "submersion_stats": {
+          "armed": 597,
+          "resurfaced_dive": 591,
+          "fov_exited": 0,
+          "border_exit": 94,
+          "vessel_exit": 1,
+          "short_track_ignored": 1183,
+          "yellow_alerts": 5,
+          "red_alerts": 0
+        }
+      },
+      "per_video": {
+        "ud_04": {
+          "tier": "double_unseen",
+          "duration_s": 65.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 42,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 47,
+            "resurfaced_dive": 47,
+            "fov_exited": 0,
+            "border_exit": 19,
+            "vessel_exit": 0,
+            "short_track_ignored": 119,
+            "yellow_alerts": 1,
+            "red_alerts": 0
+          },
+          "submersion_events": [
+            {
+              "frame": 1542,
+              "track": "A:272",
+              "event": "A:272@submersion@1062",
+              "level": "yellow",
+              "reason": "submersion_watch",
+              "submersion_mode": "calm_dive_watch",
+              "submerged_seconds": 16.0,
+              "projected_point": [
+                0.0862,
+                0.5778
+              ],
+              "traceback": {
+                "samples": 26,
+                "start_time": 32.5,
+                "end_time": 35.4,
+                "peak_risk": 0.1637,
+                "peak_action": 0.0918
+              }
+            }
+          ],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 20.7,
+              "yellow_latency_s": 0.9
+            }
+          ]
+        },
+        "ud_09": {
+          "tier": "double_unseen",
+          "duration_s": 33.23,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 48,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 52,
+            "resurfaced_dive": 51,
+            "fov_exited": 0,
+            "border_exit": 12,
+            "vessel_exit": 0,
+            "short_track_ignored": 187,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 1.2,
+              "yellow_latency_s": 0.6
+            }
+          ]
+        },
+        "ud_12": {
+          "tier": "double_unseen",
+          "duration_s": 51.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 92,
+          "red_fa": 7,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 48,
+            "resurfaced_dive": 46,
+            "fov_exited": 0,
+            "border_exit": 1,
+            "vessel_exit": 0,
+            "short_track_ignored": 46,
+            "yellow_alerts": 1,
+            "red_alerts": 0
+          },
+          "submersion_events": [
+            {
+              "frame": 1455,
+              "track": "A:96",
+              "event": "A:96@submersion@1245",
+              "level": "yellow",
+              "reason": "submersion_watch",
+              "submersion_mode": "distress_traceback",
+              "submerged_seconds": 7.0,
+              "projected_point": [
+                0.4644,
+                0.334
+              ],
+              "traceback": {
+                "samples": 21,
+                "start_time": 39.5,
+                "end_time": 41.5,
+                "peak_risk": 0.0,
+                "peak_action": 0.8584
+              }
+            }
+          ],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 11.8,
+              "yellow_latency_s": 0.7
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.4
+            }
+          ]
+        },
+        "ub7_07": {
+          "tier": "double_unseen",
+          "duration_s": 38.87,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 37,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 41,
+            "resurfaced_dive": 40,
+            "fov_exited": 0,
+            "border_exit": 13,
+            "vessel_exit": 1,
+            "short_track_ignored": 73,
+            "yellow_alerts": 1,
+            "red_alerts": 0
+          },
+          "submersion_events": [
+            {
+              "frame": 750,
+              "track": "B:44",
+              "event": "B:44@submersion@537",
+              "level": "yellow",
+              "reason": "submersion_watch",
+              "submersion_mode": "distress_traceback",
+              "submerged_seconds": 7.1,
+              "projected_point": [
+                0.0665,
+                0.3399
+              ],
+              "traceback": {
+                "samples": 19,
+                "start_time": 14.6,
+                "end_time": 17.9,
+                "peak_risk": 0.8295,
+                "peak_action": 0.8295
+              }
+            }
+          ],
+          "event_details": []
+        },
+        "ub7_08": {
+          "tier": "double_unseen",
+          "duration_s": 80.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 41,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 2,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 52,
+            "resurfaced_dive": 52,
+            "fov_exited": 0,
+            "border_exit": 2,
+            "vessel_exit": 0,
+            "short_track_ignored": 171,
+            "yellow_alerts": 2,
+            "red_alerts": 0
+          },
+          "submersion_events": [
+            {
+              "frame": 1026,
+              "track": "B:15",
+              "event": "B:15@submersion@606",
+              "level": "yellow",
+              "reason": "submersion_watch",
+              "submersion_mode": "distress_traceback",
+              "submerged_seconds": 7.0,
+              "projected_point": [
+                0.1434,
+                0.3928
+              ],
+              "traceback": {
+                "samples": 20,
+                "start_time": 8.2,
+                "end_time": 10.1,
+                "peak_risk": 0.946,
+                "peak_action": 0.946
+              }
+            },
+            {
+              "frame": 1890,
+              "track": "B:54",
+              "event": "B:54@submersion@1470",
+              "level": "yellow",
+              "reason": "submersion_watch",
+              "submersion_mode": "distress_traceback",
+              "submerged_seconds": 7.0,
+              "projected_point": [
+                0.2608,
+                0.3285
+              ],
+              "traceback": {
+                "samples": 24,
+                "start_time": 22.1,
+                "end_time": 24.5,
+                "peak_risk": 0.9803,
+                "peak_action": 0.9803
+              }
+            }
+          ],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 16.43,
+              "yellow_latency_s": 2.33
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.42
+            }
+          ]
+        },
+        "ub7_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 165.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 37,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 69,
+            "resurfaced_dive": 69,
+            "fov_exited": 0,
+            "border_exit": 0,
+            "vessel_exit": 0,
+            "short_track_ignored": 68,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 15.0,
+              "yellow_latency_s": 2.13
+            }
+          ]
+        },
+        "ud_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 68.32,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 172,
+          "red_fa": 27,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 85,
+            "resurfaced_dive": 84,
+            "fov_exited": 0,
+            "border_exit": 27,
+            "vessel_exit": 0,
+            "short_track_ignored": 165,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 14.97,
+              "yellow_latency_s": 1.27
+            }
+          ]
+        },
+        "ud_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 119.99,
+          "is_pure_negative": false,
+          "events": 3,
+          "yellow_hits": 3,
+          "red_hits": 2,
+          "yellow_fa": 52,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 112,
+            "resurfaced_dive": 112,
+            "fov_exited": 0,
+            "border_exit": 20,
+            "vessel_exit": 0,
+            "short_track_ignored": 135,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 32.42,
+              "yellow_latency_s": 23.33
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.18
+            },
+            {
+              "track": "T3",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 18.35,
+              "yellow_latency_s": 4.46
+            }
+          ]
+        },
+        "ub7_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 70.0,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 19,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 24,
+            "resurfaced_dive": 24,
+            "fov_exited": 0,
+            "border_exit": 0,
+            "vessel_exit": 0,
+            "short_track_ignored": 63,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_01": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 38.21,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 3,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 10,
+            "resurfaced_dive": 10,
+            "fov_exited": 0,
+            "border_exit": 0,
+            "vessel_exit": 0,
+            "short_track_ignored": 7,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_02": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 61.6,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 10,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 37,
+            "resurfaced_dive": 37,
+            "fov_exited": 0,
+            "border_exit": 0,
+            "vessel_exit": 0,
+            "short_track_ignored": 103,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_05": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 20.37,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 10,
+            "resurfaced_dive": 9,
+            "fov_exited": 0,
+            "border_exit": 0,
+            "vessel_exit": 0,
+            "short_track_ignored": 19,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_06": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 22.9,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 13,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {
+            "armed": 10,
+            "resurfaced_dive": 10,
+            "fov_exited": 0,
+            "border_exit": 0,
+            "vessel_exit": 0,
+            "short_track_ignored": 27,
+            "yellow_alerts": 0,
+            "red_alerts": 0
+          },
+          "submersion_events": [],
+          "event_details": []
+        }
+      }
+    },
+    "E4_motion_only": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 305,
+          "false_per_minute": 38.29,
+          "wrong_target": 102,
+          "outside": 203,
+          "duplicate": 68
+        },
+        "red": {
+          "hits": 5,
+          "events": 11,
+          "recall": 0.4545,
+          "false_alerts": 48,
+          "false_per_minute": 6.026,
+          "wrong_target": 16,
+          "outside": 32,
+          "duplicate": 6
+        }
+      },
+      "tier1_double_unseen_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 138,
+          "false_per_minute": 51.707,
+          "wrong_target": 34,
+          "outside": 104,
+          "duplicate": 13
+        },
+        "red": {
+          "hits": 1,
+          "events": 6,
+          "recall": 0.1667,
+          "false_alerts": 14,
+          "false_per_minute": 5.246,
+          "wrong_target": 2,
+          "outside": 12,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "duration_min": 4.2,
+        "yellow_fa": 71,
+        "yellow_fa_per_min": 16.909,
+        "red_fa": 6,
+        "red_fa_per_min": 1.429,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 5,
+        "tier1_events": 6,
+        "tier1_yellow_hits": 6,
+        "tier1_red_hits": 1,
+        "median_yellow_latency_s": 2.33,
+        "median_red_latency_s": 15.0
+      },
+      "diagnostics": {
+        "decoupled_frames": 0,
+        "passive_dual_frames": 0,
+        "confinement_progressing_obs": 0,
+        "yellow_by_reason": {
+          "motion": 384
+        },
+        "red_by_reason": {
+          "persistent_motion": 59
+        },
+        "submersion_stats": {}
+      },
+      "per_video": {
+        "ud_04": {
+          "tier": "double_unseen",
+          "duration_s": 65.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 13,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 39.6
+            }
+          ]
+        },
+        "ud_09": {
+          "tier": "double_unseen",
+          "duration_s": 33.23,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 33,
+          "red_fa": 4,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.6
+            }
+          ]
+        },
+        "ud_12": {
+          "tier": "double_unseen",
+          "duration_s": 51.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 2,
+          "red_hits": 0,
+          "yellow_fa": 36,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.6
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 0.3
+            }
+          ]
+        },
+        "ub7_07": {
+          "tier": "double_unseen",
+          "duration_s": 38.87,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 39,
+          "red_fa": 6,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub7_08": {
+          "tier": "double_unseen",
+          "duration_s": 80.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 17,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 14.63,
+              "yellow_latency_s": 2.33
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 3.02
+            }
+          ]
+        },
+        "ub7_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 165.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 23,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 15.0,
+              "yellow_latency_s": 2.13
+            }
+          ]
+        },
+        "ud_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 68.32,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 81,
+          "red_fa": 24,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 8.17,
+              "yellow_latency_s": 2.67
+            }
+          ]
+        },
+        "ud_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 119.99,
+          "is_pure_negative": false,
+          "events": 3,
+          "yellow_hits": 3,
+          "red_hits": 2,
+          "yellow_fa": 31,
+          "red_fa": 8,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 32.42,
+              "yellow_latency_s": 23.33
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": 3.96
+            },
+            {
+              "track": "T3",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 15.16,
+              "yellow_latency_s": 2.14
+            }
+          ]
+        },
+        "ub7_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 70.0,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 8,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_01": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 38.21,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 3,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_02": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 61.6,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 3,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_05": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 20.37,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_06": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 22.9,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 12,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        }
+      }
+    },
+    "E5_semantic_only": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 10,
+          "events": 11,
+          "recall": 0.9091,
+          "false_alerts": 283,
+          "false_per_minute": 35.528,
+          "wrong_target": 117,
+          "outside": 166,
+          "duplicate": 63
+        },
+        "red": {
+          "hits": 10,
+          "events": 11,
+          "recall": 0.9091,
+          "false_alerts": 83,
+          "false_per_minute": 10.42,
+          "wrong_target": 31,
+          "outside": 52,
+          "duplicate": 28
+        }
+      },
+      "tier1_double_unseen_strict_iou": {
+        "yellow": {
+          "hits": 5,
+          "events": 6,
+          "recall": 0.8333,
+          "false_alerts": 136,
+          "false_per_minute": 50.958,
+          "wrong_target": 50,
+          "outside": 86,
+          "duplicate": 24
+        },
+        "red": {
+          "hits": 5,
+          "events": 6,
+          "recall": 0.8333,
+          "false_alerts": 32,
+          "false_per_minute": 11.99,
+          "wrong_target": 12,
+          "outside": 20,
+          "duplicate": 12
+        }
+      },
+      "pure_negative": {
+        "duration_min": 4.2,
+        "yellow_fa": 29,
+        "yellow_fa_per_min": 6.906,
+        "red_fa": 5,
+        "red_fa_per_min": 1.191,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 10,
+        "red_hits": 10,
+        "tier1_events": 6,
+        "tier1_yellow_hits": 5,
+        "tier1_red_hits": 5,
+        "median_yellow_latency_s": 1.1,
+        "median_red_latency_s": 7.4
+      },
+      "diagnostics": {
+        "decoupled_frames": 0,
+        "passive_dual_frames": 0,
+        "confinement_progressing_obs": 0,
+        "yellow_by_reason": {
+          "video_review": 356
+        },
+        "red_by_reason": {
+          "persistent_video": 121
+        },
+        "submersion_stats": {}
+      },
+      "per_video": {
+        "ud_04": {
+          "tier": "double_unseen",
+          "duration_s": 65.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 32,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 6.7,
+              "yellow_latency_s": 0.9
+            }
+          ]
+        },
+        "ud_09": {
+          "tier": "double_unseen",
+          "duration_s": 33.23,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 20,
+          "red_fa": 6,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 1.4,
+              "yellow_latency_s": 0.9
+            }
+          ]
+        },
+        "ud_12": {
+          "tier": "double_unseen",
+          "duration_s": 51.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 53,
+          "red_fa": 15,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 8.1,
+              "yellow_latency_s": 0.9
+            },
+            {
+              "track": "T2",
+              "yellow_iou": false,
+              "red_iou": false,
+              "red_latency_s": null,
+              "yellow_latency_s": null
+            }
+          ]
+        },
+        "ub7_07": {
+          "tier": "double_unseen",
+          "duration_s": 38.87,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 8,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub7_08": {
+          "tier": "double_unseen",
+          "duration_s": 80.0,
+          "is_pure_negative": false,
+          "events": 2,
+          "yellow_hits": 2,
+          "red_hits": 2,
+          "yellow_fa": 23,
+          "red_fa": 7,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 0.03,
+              "yellow_latency_s": 1.13
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 1.72,
+              "yellow_latency_s": 0.42
+            }
+          ]
+        },
+        "ub7_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 165.0,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 18,
+          "red_fa": 6,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 31.2,
+              "yellow_latency_s": 12.6
+            }
+          ]
+        },
+        "ud_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 68.32,
+          "is_pure_negative": false,
+          "events": 1,
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 91,
+          "red_fa": 39,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 0.17,
+              "yellow_latency_s": 1.07
+            }
+          ]
+        },
+        "ud_02": {
+          "tier": "oof_temporal_only",
+          "duration_s": 119.99,
+          "is_pure_negative": false,
+          "events": 3,
+          "yellow_hits": 3,
+          "red_hits": 3,
+          "yellow_fa": 17,
+          "red_fa": 4,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": [
+            {
+              "track": "T1",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 40.63,
+              "yellow_latency_s": 39.82
+            },
+            {
+              "track": "T2",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 24.77,
+              "yellow_latency_s": 4.56
+            },
+            {
+              "track": "T3",
+              "yellow_iou": true,
+              "red_iou": true,
+              "red_latency_s": 41.86,
+              "yellow_latency_s": 4.46
+            }
+          ]
+        },
+        "ub7_01": {
+          "tier": "oof_temporal_only",
+          "duration_s": 70.0,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 12,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_01": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 38.21,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 0,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_02": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 61.6,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 5,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_05": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 20.37,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 0,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        },
+        "ub8_06": {
+          "tier": "yolo_wiseft_unseen_oof",
+          "duration_s": 22.9,
+          "is_pure_negative": true,
+          "events": 0,
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 4,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0,
+          "submersion_stats": {},
+          "submersion_events": [],
+          "event_details": []
+        }
+      }
+    }
+  },
+  "maritime_23seg": {
+    "base_newrev_E6": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 71,
+          "false_per_minute": 33.471,
+          "wrong_target": 17,
+          "outside": 54,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 1,
+          "outside": 1,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "red_by_reason": {
+        "agreement": 1,
+        "persistent_motion": 1
+      },
+      "submersion_stats": {}
+    },
+    "base_newrev_E7": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 71,
+          "false_per_minute": 33.471,
+          "wrong_target": 17,
+          "outside": 54,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 1,
+          "outside": 1,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "red_by_reason": {
+        "agreement": 1,
+        "persistent_motion": 1
+      },
+      "submersion_stats": {
+        "armed": 42,
+        "resurfaced_dive": 36,
+        "fov_exited": 0,
+        "border_exit": 12,
+        "vessel_exit": 3,
+        "short_track_ignored": 202,
+        "yellow_alerts": 0,
+        "red_alerts": 0
+      }
+    },
+    "wiseft_newrev_E6": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 100,
+          "false_per_minute": 47.142,
+          "wrong_target": 27,
+          "outside": 73,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "red_by_reason": {},
+      "submersion_stats": {}
+    },
+    "wiseft_newrev_E7": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 100,
+          "false_per_minute": 47.142,
+          "wrong_target": 27,
+          "outside": 73,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "red_by_reason": {},
+      "submersion_stats": {
+        "armed": 51,
+        "resurfaced_dive": 44,
+        "fov_exited": 0,
+        "border_exit": 21,
+        "vessel_exit": 1,
+        "short_track_ignored": 308,
+        "yellow_alerts": 0,
+        "red_alerts": 0
+      }
+    }
+  }
+}

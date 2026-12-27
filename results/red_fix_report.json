@@ -1,0 +1,1367 @@
+{
+  "schema_version": "dual_v10_red_fix_v1",
+  "generated_at": "2026-12-25T08:14:34.654725+00:00",
+  "diagnostic_only": true,
+  "thresholds_tuned_on_regression": false,
+  "fallback_verified_scale": 0.95,
+  "parity_max_abs_diff": {
+    "base_oldrev": 3.3306690738754696e-16,
+    "base_newrev": 3.3306690738754696e-16,
+    "wiseft_newrev": 3.3306690738754696e-16
+  },
+  "obs_counts": {
+    "base_oldrev": {
+      "total_obs": 4889,
+      "verified_supported_obs": 1620,
+      "unverified_person_blocked_obs": 2116
+    },
+    "base_newrev": {
+      "total_obs": 4889,
+      "verified_supported_obs": 1589,
+      "unverified_person_blocked_obs": 2126
+    },
+    "wiseft_newrev": {
+      "total_obs": 7163,
+      "verified_supported_obs": 1680,
+      "unverified_person_blocked_obs": 3387
+    }
+  },
+  "arms": {
+    "A0_v10_base_oldrev_raw": {
+      "motion": {
+        "yellow": {
+          "hits": 1,
+          "events": 9,
+          "recall": 0.1111,
+          "false_alerts": 49,
+          "false_per_minute": 23.1,
+          "wrong_target": 11,
+          "outside": 38,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 71,
+          "false_per_minute": 33.471,
+          "wrong_target": 18,
+          "outside": 53,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "cv_quadrant_counts": {},
+      "submersion_stats": {}
+    },
+    "A1_v10_base_newrev_raw": {
+      "motion": {
+        "yellow": {
+          "hits": 1,
+          "events": 9,
+          "recall": 0.1111,
+          "false_alerts": 48,
+          "false_per_minute": 22.628,
+          "wrong_target": 11,
+          "outside": 37,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 0,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 71,
+          "false_per_minute": 33.471,
+          "wrong_target": 18,
+          "outside": 53,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 0,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "cv_quadrant_counts": {},
+      "submersion_stats": {}
+    },
+    "A2_v10_wiseft_newrev_raw": {
+      "motion": {
+        "yellow": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 72,
+          "false_per_minute": 33.943,
+          "wrong_target": 16,
+          "outside": 56,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 100,
+          "false_per_minute": 47.142,
+          "wrong_target": 27,
+          "outside": 73,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "cv_quadrant_counts": {},
+      "submersion_stats": {}
+    },
+    "A3_v10_base_newrev_full": {
+      "motion": {
+        "yellow": {
+          "hits": 1,
+          "events": 9,
+          "recall": 0.1111,
+          "false_alerts": 48,
+          "false_per_minute": 22.628,
+          "wrong_target": 10,
+          "outside": 38,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 1,
+          "false_per_minute": 0.471,
+          "wrong_target": 0,
+          "outside": 1,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 71,
+          "false_per_minute": 33.471,
+          "wrong_target": 17,
+          "outside": 54,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 1,
+          "outside": 1,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "cv_quadrant_counts": {
+        "normal_tracking": 4706,
+        "bypass": 2886,
+        "passive_guarded": 16,
+        "borderline_needs_video": 39,
+        "confirmed_abnormal": 105,
+        "unknown_anomaly_review": 10,
+        "normal_swim_suppressed": 13
+      },
+      "submersion_stats": {
+        "armed": 75,
+        "resurfaced_dive": 64,
+        "fov_exited": 0,
+        "border_exit": 6,
+        "vessel_exit": 3,
+        "short_track_ignored": 304,
+        "yellow_alerts": 0,
+        "red_alerts": 0
+      }
+    },
+    "A4_v10_wiseft_newrev_full": {
+      "motion": {
+        "yellow": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 72,
+          "false_per_minute": 33.943,
+          "wrong_target": 16,
+          "outside": 56,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 102,
+          "false_per_minute": 48.085,
+          "wrong_target": 28,
+          "outside": 74,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "cv_quadrant_counts": {
+        "normal_tracking": 6931,
+        "bypass": 2759,
+        "passive_guarded": 39,
+        "unknown_anomaly_review": 25,
+        "normal_swim_suppressed": 22,
+        "confirmed_abnormal": 117,
+        "borderline_needs_video": 29
+      },
+      "submersion_stats": {
+        "armed": 97,
+        "resurfaced_dive": 87,
+        "fov_exited": 0,
+        "border_exit": 11,
+        "vessel_exit": 1,
+        "short_track_ignored": 412,
+        "yellow_alerts": 0,
+        "red_alerts": 0
+      }
+    }
+  },
+  "diagnostic_only_red_sensitivity": {
+    "base_newrev_solo085_v8": {
+      "motion": {
+        "yellow": {
+          "hits": 1,
+          "events": 9,
+          "recall": 0.1111,
+          "false_alerts": 48,
+          "false_per_minute": 22.628,
+          "wrong_target": 11,
+          "outside": 37,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 0,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 71,
+          "false_per_minute": 33.471,
+          "wrong_target": 18,
+          "outside": 53,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 0,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "cv_quadrant_counts": {},
+      "submersion_stats": {}
+    },
+    "base_newrev_solo080_v8": {
+      "motion": {
+        "yellow": {
+          "hits": 1,
+          "events": 9,
+          "recall": 0.1111,
+          "false_alerts": 48,
+          "false_per_minute": 22.628,
+          "wrong_target": 11,
+          "outside": 37,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 0,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 8,
+          "false_per_minute": 3.771,
+          "wrong_target": 5,
+          "outside": 3,
+          "duplicate": 0
+        }
+      },
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 71,
+          "false_per_minute": 33.471,
+          "wrong_target": 18,
+          "outside": 53,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 0,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "cv_quadrant_counts": {},
+      "submersion_stats": {}
+    },
+    "wiseft_newrev_solo085_v8": {
+      "motion": {
+        "yellow": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 72,
+          "false_per_minute": 33.943,
+          "wrong_target": 16,
+          "outside": 56,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 100,
+          "false_per_minute": 47.142,
+          "wrong_target": 27,
+          "outside": 73,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "cv_quadrant_counts": {},
+      "submersion_stats": {}
+    },
+    "wiseft_newrev_solo080_v8": {
+      "motion": {
+        "yellow": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 72,
+          "false_per_minute": 33.943,
+          "wrong_target": 16,
+          "outside": 56,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 0,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 8,
+          "false_per_minute": 3.771,
+          "wrong_target": 5,
+          "outside": 3,
+          "duplicate": 0
+        }
+      },
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 100,
+          "false_per_minute": 47.142,
+          "wrong_target": 27,
+          "outside": 73,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 0,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "cv_quadrant_counts": {},
+      "submersion_stats": {}
+    }
+  },
+  "autopsy_9events": {
+    "base_oldrev": [
+      {
+        "event_id": 0,
+        "video": "743328.mp4",
+        "duration_s": 1.5,
+        "matched_obs": 194,
+        "tracks": 16,
+        "best_track_obs": 16,
+        "verified_obs": 40,
+        "supported_obs": 100,
+        "max_action": 0.9744,
+        "max_motion": 0.2112,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 80,
+          "below_threshold": 26,
+          "identity_ambiguous": 14,
+          "no_motion": 74
+        }
+      },
+      {
+        "event_id": 1,
+        "video": "743328.mp4",
+        "duration_s": 10.08,
+        "matched_obs": 365,
+        "tracks": 19,
+        "best_track_obs": 96,
+        "verified_obs": 219,
+        "supported_obs": 258,
+        "max_action": 0.8567,
+        "max_motion": 0.4342,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "below_threshold": 209,
+          "unverified_person": 90,
+          "no_motion": 56,
+          "identity_ambiguous": 10
+        }
+      },
+      {
+        "event_id": 2,
+        "video": "954300.mp4",
+        "duration_s": 4.17,
+        "matched_obs": 322,
+        "tracks": 30,
+        "best_track_obs": 40,
+        "verified_obs": 91,
+        "supported_obs": 191,
+        "max_action": 0.9561,
+        "max_motion": 0.9269,
+        "max_solo_votes": 2,
+        "max_fast_votes": 1,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 83,
+          "no_motion": 148,
+          "below_threshold": 74,
+          "identity_ambiguous": 14,
+          "insufficient_duration": 3
+        }
+      },
+      {
+        "event_id": 3,
+        "video": "954300.mp4",
+        "duration_s": 1.4,
+        "matched_obs": 142,
+        "tracks": 19,
+        "best_track_obs": 15,
+        "verified_obs": 46,
+        "supported_obs": 86,
+        "max_action": 0.9653,
+        "max_motion": 0.1556,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "below_threshold": 43,
+          "unverified_person": 38,
+          "no_motion": 58,
+          "identity_ambiguous": 3
+        }
+      },
+      {
+        "event_id": 4,
+        "video": "DJI_0804_0010_60m.mp4",
+        "duration_s": 2.17,
+        "matched_obs": 85,
+        "tracks": 10,
+        "best_track_obs": 22,
+        "verified_obs": 17,
+        "supported_obs": 19,
+        "max_action": 0.9866,
+        "max_motion": 0.8506,
+        "max_solo_votes": 1,
+        "max_fast_votes": 1,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 49,
+          "no_motion": 19,
+          "below_threshold": 15,
+          "insufficient_duration": 2
+        }
+      },
+      {
+        "event_id": 5,
+        "video": "741392.mp4",
+        "duration_s": 6.64,
+        "matched_obs": 391,
+        "tracks": 26,
+        "best_track_obs": 47,
+        "verified_obs": 160,
+        "supported_obs": 249,
+        "max_action": 0.9729,
+        "max_motion": 0.8123,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 108,
+          "no_motion": 123,
+          "below_threshold": 142,
+          "identity_ambiguous": 18
+        }
+      },
+      {
+        "event_id": 6,
+        "video": "743307.mp4",
+        "duration_s": 10.04,
+        "matched_obs": 411,
+        "tracks": 8,
+        "best_track_obs": 99,
+        "verified_obs": 97,
+        "supported_obs": 212,
+        "max_action": 0.9721,
+        "max_motion": 0.0868,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 148,
+          "no_motion": 166,
+          "below_threshold": 58,
+          "identity_ambiguous": 39
+        }
+      },
+      {
+        "event_id": 7,
+        "video": "897997.mp4",
+        "duration_s": 7.81,
+        "matched_obs": 516,
+        "tracks": 29,
+        "best_track_obs": 67,
+        "verified_obs": 80,
+        "supported_obs": 220,
+        "max_action": 0.9253,
+        "max_motion": 0.7844,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 242,
+          "no_motion": 194,
+          "below_threshold": 69,
+          "identity_ambiguous": 11
+        }
+      },
+      {
+        "event_id": 8,
+        "video": "880935.mp4",
+        "duration_s": 4.55,
+        "matched_obs": 290,
+        "tracks": 25,
+        "best_track_obs": 38,
+        "verified_obs": 74,
+        "supported_obs": 168,
+        "max_action": 0.7578,
+        "max_motion": 0.2346,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": false,
+        "blocks": {
+          "below_threshold": 69,
+          "unverified_person": 85,
+          "no_motion": 131,
+          "identity_ambiguous": 5
+        }
+      }
+    ],
+    "base_newrev": [
+      {
+        "event_id": 0,
+        "video": "743328.mp4",
+        "duration_s": 1.5,
+        "matched_obs": 194,
+        "tracks": 16,
+        "best_track_obs": 16,
+        "verified_obs": 41,
+        "supported_obs": 101,
+        "max_action": 0.9744,
+        "max_motion": 0.2051,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 79,
+          "below_threshold": 29,
+          "identity_ambiguous": 12,
+          "no_motion": 74
+        }
+      },
+      {
+        "event_id": 1,
+        "video": "743328.mp4",
+        "duration_s": 10.08,
+        "matched_obs": 365,
+        "tracks": 19,
+        "best_track_obs": 96,
+        "verified_obs": 208,
+        "supported_obs": 247,
+        "max_action": 0.8567,
+        "max_motion": 0.4342,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "below_threshold": 200,
+          "unverified_person": 101,
+          "no_motion": 56,
+          "identity_ambiguous": 8
+        }
+      },
+      {
+        "event_id": 2,
+        "video": "954300.mp4",
+        "duration_s": 4.17,
+        "matched_obs": 322,
+        "tracks": 30,
+        "best_track_obs": 40,
+        "verified_obs": 71,
+        "supported_obs": 171,
+        "max_action": 0.9561,
+        "max_motion": 0.9269,
+        "max_solo_votes": 2,
+        "max_fast_votes": 1,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 103,
+          "no_motion": 148,
+          "below_threshold": 63,
+          "identity_ambiguous": 5,
+          "insufficient_duration": 3
+        }
+      },
+      {
+        "event_id": 3,
+        "video": "954300.mp4",
+        "duration_s": 1.4,
+        "matched_obs": 142,
+        "tracks": 19,
+        "best_track_obs": 15,
+        "verified_obs": 39,
+        "supported_obs": 79,
+        "max_action": 0.9653,
+        "max_motion": 0.942,
+        "max_solo_votes": 2,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "below_threshold": 34,
+          "unverified_person": 45,
+          "no_motion": 58,
+          "identity_ambiguous": 3,
+          "insufficient_duration": 2
+        }
+      },
+      {
+        "event_id": 4,
+        "video": "DJI_0804_0010_60m.mp4",
+        "duration_s": 2.17,
+        "matched_obs": 85,
+        "tracks": 10,
+        "best_track_obs": 22,
+        "verified_obs": 22,
+        "supported_obs": 24,
+        "max_action": 0.9866,
+        "max_motion": 0.6248,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 44,
+          "no_motion": 19,
+          "below_threshold": 22
+        }
+      },
+      {
+        "event_id": 5,
+        "video": "741392.mp4",
+        "duration_s": 6.64,
+        "matched_obs": 391,
+        "tracks": 26,
+        "best_track_obs": 47,
+        "verified_obs": 131,
+        "supported_obs": 220,
+        "max_action": 0.9729,
+        "max_motion": 0.8123,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 137,
+          "no_motion": 123,
+          "below_threshold": 114,
+          "identity_ambiguous": 17
+        }
+      },
+      {
+        "event_id": 6,
+        "video": "743307.mp4",
+        "duration_s": 10.04,
+        "matched_obs": 411,
+        "tracks": 8,
+        "best_track_obs": 99,
+        "verified_obs": 132,
+        "supported_obs": 247,
+        "max_action": 0.9721,
+        "max_motion": 0.5471,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 113,
+          "no_motion": 166,
+          "below_threshold": 104,
+          "identity_ambiguous": 28
+        }
+      },
+      {
+        "event_id": 7,
+        "video": "897997.mp4",
+        "duration_s": 7.81,
+        "matched_obs": 516,
+        "tracks": 29,
+        "best_track_obs": 67,
+        "verified_obs": 68,
+        "supported_obs": 208,
+        "max_action": 0.9253,
+        "max_motion": 0.7844,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 254,
+          "no_motion": 194,
+          "below_threshold": 54,
+          "identity_ambiguous": 14
+        }
+      },
+      {
+        "event_id": 8,
+        "video": "880935.mp4",
+        "duration_s": 4.55,
+        "matched_obs": 290,
+        "tracks": 25,
+        "best_track_obs": 38,
+        "verified_obs": 52,
+        "supported_obs": 146,
+        "max_action": 0.7578,
+        "max_motion": 0.7078,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": false,
+        "blocks": {
+          "unverified_person": 107,
+          "no_motion": 131,
+          "below_threshold": 50,
+          "identity_ambiguous": 2
+        }
+      }
+    ],
+    "wiseft_newrev": [
+      {
+        "event_id": 0,
+        "video": "743328.mp4",
+        "duration_s": 1.5,
+        "matched_obs": 217,
+        "tracks": 21,
+        "best_track_obs": 16,
+        "verified_obs": 23,
+        "supported_obs": 71,
+        "max_action": 0.9563,
+        "max_motion": 0.3897,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "identity_ambiguous": 10,
+          "below_threshold": 13,
+          "unverified_person": 132,
+          "no_motion": 62
+        }
+      },
+      {
+        "event_id": 1,
+        "video": "743328.mp4",
+        "duration_s": 10.08,
+        "matched_obs": 444,
+        "tracks": 28,
+        "best_track_obs": 101,
+        "verified_obs": 217,
+        "supported_obs": 256,
+        "max_action": 0.9534,
+        "max_motion": 0.9502,
+        "max_solo_votes": 6,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "below_threshold": 201,
+          "unverified_person": 172,
+          "no_motion": 55,
+          "identity_ambiguous": 3,
+          "insufficient_duration": 13
+        }
+      },
+      {
+        "event_id": 2,
+        "video": "954300.mp4",
+        "duration_s": 4.17,
+        "matched_obs": 450,
+        "tracks": 38,
+        "best_track_obs": 40,
+        "verified_obs": 86,
+        "supported_obs": 180,
+        "max_action": 0.9734,
+        "max_motion": 0.86,
+        "max_solo_votes": 1,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 224,
+          "no_motion": 140,
+          "identity_ambiguous": 7,
+          "below_threshold": 78,
+          "insufficient_duration": 1
+        }
+      },
+      {
+        "event_id": 3,
+        "video": "954300.mp4",
+        "duration_s": 1.4,
+        "matched_obs": 173,
+        "tracks": 24,
+        "best_track_obs": 15,
+        "verified_obs": 50,
+        "supported_obs": 90,
+        "max_action": 0.9604,
+        "max_motion": 0.9484,
+        "max_solo_votes": 5,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "below_threshold": 38,
+          "identity_ambiguous": 7,
+          "unverified_person": 65,
+          "no_motion": 58,
+          "insufficient_duration": 5
+        }
+      },
+      {
+        "event_id": 4,
+        "video": "DJI_0804_0010_60m.mp4",
+        "duration_s": 2.17,
+        "matched_obs": 139,
+        "tracks": 17,
+        "best_track_obs": 22,
+        "verified_obs": 22,
+        "supported_obs": 24,
+        "max_action": 0.9866,
+        "max_motion": 0.3176,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 100,
+          "no_motion": 17,
+          "below_threshold": 22
+        }
+      },
+      {
+        "event_id": 5,
+        "video": "741392.mp4",
+        "duration_s": 6.64,
+        "matched_obs": 498,
+        "tracks": 27,
+        "best_track_obs": 58,
+        "verified_obs": 134,
+        "supported_obs": 230,
+        "max_action": 0.9824,
+        "max_motion": 0.7536,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 232,
+          "no_motion": 132,
+          "below_threshold": 123,
+          "identity_ambiguous": 11
+        }
+      },
+      {
+        "event_id": 6,
+        "video": "743307.mp4",
+        "duration_s": 10.04,
+        "matched_obs": 697,
+        "tracks": 14,
+        "best_track_obs": 99,
+        "verified_obs": 141,
+        "supported_obs": 252,
+        "max_action": 0.9721,
+        "max_motion": 0.4728,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 402,
+          "no_motion": 154,
+          "below_threshold": 107,
+          "identity_ambiguous": 34
+        }
+      },
+      {
+        "event_id": 7,
+        "video": "897997.mp4",
+        "duration_s": 7.81,
+        "matched_obs": 651,
+        "tracks": 30,
+        "best_track_obs": 76,
+        "verified_obs": 86,
+        "supported_obs": 219,
+        "max_action": 0.9716,
+        "max_motion": 0.6602,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 387,
+          "no_motion": 178,
+          "below_threshold": 64,
+          "identity_ambiguous": 22
+        }
+      },
+      {
+        "event_id": 8,
+        "video": "880935.mp4",
+        "duration_s": 4.55,
+        "matched_obs": 349,
+        "tracks": 31,
+        "best_track_obs": 42,
+        "verified_obs": 64,
+        "supported_obs": 145,
+        "max_action": 0.8875,
+        "max_motion": 0.7743,
+        "max_solo_votes": 0,
+        "max_fast_votes": 0,
+        "hit_red": false,
+        "hit_yellow": true,
+        "blocks": {
+          "unverified_person": 167,
+          "below_threshold": 59,
+          "no_motion": 118,
+          "identity_ambiguous": 5
+        }
+      }
+    ]
+  },
+  "runtime_seconds": 1250.87
+}

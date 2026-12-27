@@ -1,0 +1,13 @@
+{
+  "schema_version": "phase_d_ssl_dedup_v1",
+  "generated_at": "2026-12-27T04:56:53.645177+00:00",
+  "input_manifest": "outputs/experiments/dual_v3/registry/dataset_catalog/train_tcn_ssl_master.jsonl",
+  "output_manifest": "outputs/experiments/dual_v10/phase_d/train_tcn_ssl_master_clean.jsonl",
+  "supervised_unique_shas": 113,
+  "input_rows": 61120,
+  "kept_rows": 43038,
+  "dropped_rows": 18082,
+  "dropped_unique_shas": 41,
+  "kept_unique_shas": 93,
+  "sup_intersect_ssl_clean": 0
+}

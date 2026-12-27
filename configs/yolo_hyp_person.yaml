@@ -1,0 +1,17 @@
+# Task 19：Person 专项超参。
+# 契约：与 yolo_hyp.yaml 的差异**仅限** mosaic/scale/translate 三项（单变量可归因），
+# 其余键必须逐字一致 —— tests/test_configs.py 有静态守卫。
+# 三项当前为占位值，Task 19 拍板后更新；基线值见括号内注释。
+mosaic: 0.0      # 差异项 1（基线 0.5）
+mixup: 0.1
+copy_paste: 0.0
+degrees: 5.0
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.5
+scale: 0.2       # 差异项 2（基线 0.35）
+translate: 0.05  # 差异项 3（基线 0.08）
+hsv_h: 0.015
+hsv_s: 0.5
+hsv_v: 0.3

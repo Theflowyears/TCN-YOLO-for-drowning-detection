@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+.superpowers/
+
+# 数据与产物（manifests 若需入库可自行放行）
+data/raw/
+data/tcn/
+data/tcn_seadronessee/
+data/canonical/
+data/manifests/
+data/external*/
+weights/
+/yolo*.pt
+outputs/
+runs/
+downloads/
+
+# LaTeX build artifacts (keep .tex, .bib, .pdf, figures/*.pdf, cover_letter.md)
+paper_tim/*.aux
+paper_tim/*.log
+paper_tim/*.bbl
+paper_tim/*.blg
+paper_tim/*.out
+paper_tim/*.toc
+paper_pkucore/*.aux
+paper_pkucore/*.log
+paper_pkucore/*.bbl
+paper_pkucore/*.blg
+paper_pkucore/*.out
+paper_pkucore/*.toc

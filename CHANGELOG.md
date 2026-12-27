@@ -1,11 +1,22 @@
 # Changelog
 
-本仓库是对内部工作目录 `drone_detection/` 的**可发布快照**。
-为了「别人 clone 下来能跑通」，快照在保留原有算法思路的前提下修复了若干缺陷。
-所有改动逐条记录如下；算法结构本身（YOLO + MobileNetV2 + 多尺度 TCN + 图交互 + 门控融合）未做重新设计。
+All notable releases of **TCN-YOLO-for-drowning-detection** are documented below.
 
-验证方式：14 项冒烟测试全部通过（见 `README.md` 的「自检与验证」一节），
-其中包含「修复前会丢标注 / 修复后保留标注」的对照断言。
+---
+
+## v2.0.0 (2026-12-27) — Dual-Branch Motion-Semantic Architecture & Zero-Leakage Release
+
+Major algorithmic and engineering upgrade supporting the manuscript *"Dual-Branch Motion-Semantic Visual Measurement and Regime-Adaptive Alerting for Multi-Condition Drowning Monitoring"*. The prior single-branch snapshot (`v1.0.0-snapshot`) is preserved on Git tag `v1.0.0-legacy`.
+
+### Key Changes
+- **Dual-branch motion-semantic architecture**: Replaced the legacy single-stream pipeline with a strictly causal primary kinematic branch (Branch A: WiSE-FT YOLO26m + YOLO11s ROI verifier + 32-d wave-compensated optical-flow/trajectory descriptor + 3-seed multiscale causal TCN + causal normal-swimming anomaly autoencoder + MHCA 4/6/8 s confinement analyzer) paired with an event-triggered 3-D semantic verification branch (Branch B: dual-scale Swin3D-T + R(2+1)D-18, 2048-d, no solo Red authority).
+- **Regime-adaptive fusion & alerting**: Added bounded wave-SNR logit fusion (`w_tcn in [0.60, 0.72]`), normality-deviation cross-verification, decoupled fast agreement, passive-dual confirmation for silent floating, and a drift-compensated submersion watchdog (DCSW).
+- **Anti-forgetting detection**: Added WiSE-FT weight-space interpolation for YOLO26m and channel-0 slicing interpolation for YOLO11s ROI person verification.
+- **Zero-leakage evaluation & metrology**: Standardized source-isolated 5-fold group-OOF splits, SHA-256/dhash deduplication scripts, 2,000x paired group-bootstrap CIs, Platt probability calibration (ECE/MCE/Brier/NLL), wave/scale uncertainty stratification, and THOP complexity/duty-cycle profiling.
+- **Sanitized public evaluation archive (`results/`)**: Exported 12 path-sanitized, privacy-safe JSON evaluation summaries reproducing every reported metric verbatim (`scripts/export_public_results.py`).
+- **Engineering, security & CI**: Hardened path/hash validation, fixed tracking/watchdog/mask edge cases, added `configs/dual_v10_research.json`, `CITATION.cff`, `NOTICE`, `THIRD_PARTY_LICENSES.md`, and GitHub Actions CI (`.github/workflows/ci.yml`).
+- **License**: Restored standard **GNU AGPL-3.0** (`LICENSE`) to align with upstream `ultralytics` (`AGPL-3.0`) and `IDRA` (`LGPL-3.0`) compliance notices.
+- **Privacy**: Excluded raw drowning accident videos, identifiable frames, unpublished manuscripts, and trained model weights from the repository.
 
 ---
 

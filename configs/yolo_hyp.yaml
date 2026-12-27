@@ -1,0 +1,15 @@
+# 基线超参：自原仓库 configs/yolo_hyp.yaml 原样拷贝，作为 yolo_hyp_person.yaml 的对照基线。
+# Conservative online augmentation for a small, water-domain dataset.
+mosaic: 0.5
+mixup: 0.1
+copy_paste: 0.0
+degrees: 5.0
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.5
+scale: 0.35
+translate: 0.08
+hsv_h: 0.015
+hsv_s: 0.5
+hsv_v: 0.3

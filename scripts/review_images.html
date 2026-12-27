@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src file:; base-uri 'none'">
+<title>水上人员定位 · 图片复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#173447;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header,nav,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#11344a;color:white;padding:15px 3%}header strong{font-size:19px;margin-right:auto}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;padding:18px 3%}section,aside{min-width:0}aside{background:white;padding:18px;border-radius:12px;align-self:start}
+input,button,.file{font:inherit;border:1px solid #c1d0da;border-radius:6px;background:white;color:#173447;padding:5px 10px}button,.file{cursor:pointer}button:hover,.file:hover{background:#dff5f2}.primary,.primary:hover{background:#086958;color:white;border-color:#086958}input[type=text]{width:100%}label{display:block;margin:9px 0}#number{width:85px}#stage{overflow:auto;max-height:67vh;background:#102b3b;margin:12px 0;border-radius:8px}canvas{display:block;width:100%;cursor:crosshair;touch-action:none}canvas.large{width:auto}p,small{color:#4e6676;overflow-wrap:anywhere}p{margin:8px 0}h2{font-size:17px;margin:0 0 7px}#near{display:flex;gap:10px;overflow:auto}#near img{width:190px;display:block}#near a{color:#173447;font-size:13px}#notice{color:#9b3f15;font-weight:bold}#name{overflow-wrap:anywhere}#save{width:100%;margin-top:12px}button:disabled{opacity:.5;cursor:default} @media(max-width:850px){main{grid-template-columns:1fr}}
+</style>
+<header><strong>水上人员定位　图片复核</strong><span id="count"></span><label class="file">导入进度<input hidden type="file" id="resume" accept=".jsonl"></label><button id="export">导出已复核记录</button></header>
+<main><section><nav><button id="prev">上一张</button><input id="number" type="number" min="1" aria-label="图片序号"><span id="total"></span><button id="next">下一张</button><button id="unseen">下一张未复核</button><button id="similar">下一张有相似图</button></nav>
+<div id="stage"><canvas id="picture"></canvas></div><div class="tools"><button id="zoom">原图 / 适宽</button><button id="undo">撤销改框</button><button id="reset">还原候选框</button><span id="boxes"></span></div>
+<p>拖动绘制人员框，右键点击框内删除。小目标可切换到原图检查。离开当前图片会丢弃未保存的修改。</p><h2 id="match"></h2><div id="near"></div></section>
+<aside><h2 id="name"></h2><small id="source"></small><details><summary>来源和文件摘要</summary><p id="origin"></p></details>
+<label>原片分组<input type="text" id="group"></label><label>拍摄场次<input type="text" id="session_id"></label>
+<label><input type="checkbox" id="verified_empty">已核实画面中无人</label><label><input type="checkbox" id="license_ok">已核实许可和用途</label><label><input type="checkbox" id="distinct_original">已对照相似图并确认独立原图</label><label><input type="checkbox" id="reviewed">已复核全部人员与边界框</label>
+<button id="save" class="primary">保存并继续</button><button id="remove">撤回本张记录</button><p role="status" id="notice"></p><p>记录仅保存在本页内存中。关闭前请导出 JSONL，下次打开可导入。存疑时直接跳过。导出后仍须通过登记表隔离检查。</p></aside></main>
+<script>
+const rows=/*QUEUE*/[], $=id=>document.getElementById(id), canvas=$('picture'), ctx=canvas.getContext('2d');
+const flags=['verified_empty','license_ok','distinct_original','reviewed'], saved=new Map();
+let index=0, image, boxes=[], start=null, historyBoxes=[], ready=false;
+function count(){ $('count').textContent=`已复核 ${saved.size} / ${rows.length}`; $('export').disabled=!saved.size; $('remove').disabled=!saved.has(rows[index].path); }
+function draw(preview){
+ if(!ready)return;
+ ctx.drawImage(image,0,0);ctx.lineWidth=Math.max(2,canvas.width/950);
+ for(const [x,y,w,h] of boxes){ctx.strokeStyle='#38ffc0';ctx.strokeRect((x-w/2)*canvas.width,(y-h/2)*canvas.height,w*canvas.width,h*canvas.height)}
+ if(preview){ctx.strokeStyle='#ffca4e';ctx.strokeRect(start[0]*canvas.width,start[1]*canvas.height,(preview[0]-start[0])*canvas.width,(preview[1]-start[1])*canvas.height)}
+ $('boxes').textContent=`${boxes.length} 个人员框`;
+}
+function show(i){
+ index=(i+rows.length)%rows.length; const row=rows[index],record=saved.get(row.path);
+ $('number').value=index+1; $('total').textContent=`/ ${rows.length}`; $('name').textContent=row.path.split(/[\\/]/).pop();
+ $('source').textContent=`${row.source} · ${row.license}`; $('origin').textContent=`${row.source_url} · ${row.source_sha256}`;
+ $('notice').textContent=''; ready=false; $('save').disabled=true; canvas.width=1; canvas.height=1;start=null;historyBoxes=[];
+ for(const k of flags)$(k).checked=record?.[k]===true;
+ for(const k of ['group','session_id'])$(k).value=record?.[k]||'';
+ boxes=structuredClone(record?.boxes??row.boxes);const current=new Image();image=current;
+ current.onload=()=>{if(image!==current)return;canvas.width=image.width;canvas.height=image.height;ready=true;$('save').disabled=false;draw();$('stage').scrollTo(0,0)};
+ current.onerror=()=>{if(image===current)$('notice').textContent='图片读取失败，不能复核。'};current.src=row.image;
+ $('match').textContent=`相似图 ${row.near.length} 张 · 点击看原图`; $('near').replaceChildren();
+ for(const [url,d] of row.near){const a=document.createElement('a'), thumb=new Image();thumb.src=url;thumb.loading='lazy';a.href=url;a.target='_blank';a.rel='noopener';a.append(thumb,`距离 ${d} · ${url.split('/').pop()}`);$('near').append(a)}count();
+}
+function change(next){historyBoxes.push(boxes);boxes=next;$('reviewed').checked=false;$('verified_empty').checked=false;draw()}
+function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height].map(x=>Math.max(0,Math.min(1,x)))}
+canvas.onpointerdown=e=>{if(ready&&e.button===0){start=point(e);canvas.setPointerCapture(e.pointerId)}};
+canvas.onpointermove=e=>{if(start)draw(point(e))};canvas.onpointercancel=()=>{start=null;draw()};
+canvas.onpointerup=e=>{if(!start)return;const [a,b]=start,[x,y]=point(e);start=null;const w=Math.abs(a-x),h=Math.abs(b-y);if(w*canvas.width>=1&&h*canvas.height>=1)change([...boxes,[(x+a)/2,(y+b)/2,w,h]]);else draw()};
+canvas.oncontextmenu=e=>{e.preventDefault();const [a,b]=point(e),i=boxes.findLastIndex(([x,y,w,h])=>Math.abs(x-a)<=w/2&&Math.abs(y-b)<=h/2);if(i>=0)change(boxes.filter((_,j)=>i!==j))};
+$('zoom').onclick=()=>canvas.classList.toggle('large');$('undo').onclick=()=>{if(historyBoxes.length){boxes=historyBoxes.pop();$('reviewed').checked=false;$('verified_empty').checked=false;draw()}};
+$('reset').onclick=()=>change(structuredClone(rows[index].boxes));$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);
+$('number').max=rows.length;$('number').onchange=()=>{const i=$('number').valueAsNumber;if(Number.isInteger(i)&&i>=1&&i<=rows.length)show(i-1);else $('number').value=index+1};
+function seek(test){for(let j=1;j<=rows.length;j++){const i=(index+j)%rows.length;if(test(rows[i]))return show(i)}$('notice').textContent='没有符合条件的图片。'}
+$('unseen').onclick=()=>seek(r=>!saved.has(r.path));$('similar').onclick=()=>seek(r=>r.near.length>0);
+function valid(r){return r.license_ok===true&&r.distinct_original===true&&r.reviewed===true&&typeof r.group==='string'&&r.group.trim()&&typeof r.session_id==='string'&&r.session_id.trim()&&Array.isArray(r.boxes)&&r.verified_empty===!r.boxes.length&&r.boxes.every(b=>Array.isArray(b)&&b.length===4&&b.every(Number.isFinite)&&[0,1].every(j=>b[j+2]>0&&b[j+2]<=1&&b[j]>=b[j+2]/2-1e-5&&b[j]<=1-b[j+2]/2+1e-5))}
+$('save').onclick=()=>{const {path,source_sha256,license}=rows[index];const r={path,source_sha256,license,boxes,group:$('group').value.trim(),session_id:$('session_id').value.trim()};for(const k of flags)r[k]=$(k).checked;
+ if(!ready||!valid(r))return $('notice').textContent='请核实分组、场次、许可、独立性和全部人员框。只有无框时可勾选无人。';saved.set(path,r);count();$('unseen').click()};
+$('remove').onclick=()=>{saved.delete(rows[index].path);show(index)};
+$('export').onclick=()=>{const a=document.createElement('a');a.download='decisions.jsonl';a.href=URL.createObjectURL(new Blob([...saved.values()].map(r=>JSON.stringify(r)+'\n'),{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+$('resume').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const known=new Map(rows.map(r=>[r.path,r])), pending=new Map();for(const line of (await file.text()).split(/\r?\n/)){if(!line.trim())continue;const r=JSON.parse(line),src=known.get(r.path);if(!src||!valid(r)||r.source_sha256!==src.source_sha256||r.license!==src.license||pending.has(r.path)||saved.has(r.path))throw Error();pending.set(r.path,r)}for(const [k,v] of pending)saved.set(k,v);show(index);$('notice').textContent=`已导入 ${pending.size} 条记录。`}catch{$('notice').textContent='导入失败，请检查版本、格式和重复记录。'}e.target.value=''};
+show(0);
+</script></html>

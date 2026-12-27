@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>澜眼 · 训练原片复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#112b41;font:15px/1.6 system-ui,sans-serif}header,section,main{max-width:1400px;margin:12px auto;padding:16px 24px}header{display:flex;justify-content:space-between;align-items:center}b{color:#06766f}h1{font-size:23px;margin:0}small{color:#49647a}section,article{background:white;border-radius:16px;box-shadow:0 3px 16px #132b4010}main{padding:0;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr);gap:16px}article{padding:18px}input,select,button{font:inherit;padding:6px;border:1px solid #bdccd9;border-radius:7px;background:white;color:inherit;max-width:100%;margin:4px 0}button{cursor:pointer;padding:6px 12px}button:hover{background:#e7f1f5}button.primary{background:#086e6d;color:white}#seek{width:100%}#full{width:100%;background:#112b41}#detail{background:#112b41;width:35%}#vid{display:none}#notes{font-size:13px}#msg{color:#a44014}label{display:inline-block;margin:2px 4px 2px 0}input[type=number]{max-width:100px}h2{font-size:17px}ol{padding-left:20px}#info{overflow-wrap:anywhere} @media(max-width:820px){main{grid-template-columns:1fr}header{display:block}}
+</style>
+<header><div><h1>澜眼　训练原片复核</h1><small>只用于训练候选 · 不显示模型风险和预测类别 · 算法框须逐人核实</small></div><div id="progress"></div></header>
+<section><button id="prev">上一条</button> <select id="list"></select> <button id="next">下一条</button> <button id="pending">下一条待审</button> <b id="badge"></b></section>
+<main><article>
+<video id="vid" muted playsinline preload="auto"></video><canvas id="full"></canvas>
+<input type="range" id="seek" step="1">
+<div><button id="play">播放 / 暂停</button> <button id="back">前一帧</button> <button id="forward">后一帧</button> <select id="speed"><option>1</option><option>0.5</option><option>0.25</option></select> ×　<b id="clock"></b></div>
+<p><canvas id="detail" width="300" height="240"></canvas></p>
+<b>青色为待核目标，灰色为同素材的相邻候选</b>
+<p>框仅展示邻近的原始锚点，超出区间或距离锚点超过 0.25 秒不画框。局部裁切用于核查身份，不能替代原片。预览已静音缩放，时间使用原片帧号。</p>
+<small id="info"></small></article>
+<article><h2>独立记录</h2>
+<label>审核人 <input id="who" placeholder="个人唯一编号"></label>
+<label>修订 <input type="number" id="revision" min="1"></label>
+<input id="reason" placeholder="新修订须填写原因">
+<p><label>处置 <select id="outcome"><option value="annotated">提交分段复核</option><option value="pending_review">无法判断，保留待审</option><option value="ssl_only">仅自监督候选</option><option value="rejected">拒绝使用</option></select></label></p>
+<label><input type="checkbox" id="coexist">救援人员与被救者共存</label>
+<p><label>人物 <input id="person" size="10"></label><label>角色 <select id="role"><option value="unknown">不确定</option><option value="victim">遇险人员</option><option value="swimmer">正常游泳者</option><option value="rescuer">救援人员</option><option value="crew">船员</option><option value="background">非人员</option></select></label></p>
+<label>行为 <select id="behavior"></select></label><label>状态 <select id="state"><option value="unknown">忽略</option><option value="normal">普通 / 对照</option><option value="distress">遇险</option></select></label><label><input type="checkbox" id="occ">遮挡</label>
+<div><button id="from">起始帧</button><input id="a" type="number"> <button id="to">结束帧</button><input id="b" type="number"></div>
+<small>左闭右开。身份改变时修改人物编号并添加新段。遮挡段请选择不确定和忽略。行为与遇险状态分别记录。</small>
+<p><button id="add">添加区间</button> <button id="undo">撤销末段</button></p><ol id="segments"></ol>
+<label>原片证据 <input id="evidence" placeholder="原片时点及判断依据"></label>
+<label>权限依据 <input id="rights" placeholder="许可或授权记录编号"></label>
+<p id="msg" role="alert"></p>
+<button id="save" class="primary">保存至本次队列</button> <button id="download">下载审核记录</button>
+<p id="notes">当前队列只在本页内存中，关闭前请下载。用 review-import 单独导入后再执行 review-export 更新进度。存在分歧时需另开修订并重新独立审核。审核结果不会直接用于训练。</p>
+</article></main>
+<script>
+'use strict';
+const rows=/*RECORDS*/[], $=id=>document.getElementById(id), v=$('vid'), list=$('list'), queue=new Map(), full=$('full'), detail=$('detail');
+let r,segments=[],neighbors=[];
+const behavior=['unknown 未明确','P01 主动挣扎','P02 垂直无效运动','P03 异常挥动','P04 反复沉浮','P05 被动漂浮','P06 俯卧静止','P07 逐渐下沉','P08 急流失控','P09 落水持续异常','P10 失去自主运动','N01 自由泳','N02 蛙泳','N03 仰泳','N04 蝶泳','N05 踩水','N06 休息漂浮','N07 挥手','N08 救援人员','N09 船员或登船','N10 水上运动','N11 潜水或出水','N12 非人员'];
+for(const name of behavior)$('behavior').add(new Option(name,name.split(' ')[0]));
+for(const t of rows)list.add(new Option('目标 '+t.id+'　'+t.source_sha256.slice(0,7)+'　'+t.first+'–'+t.stop,t.id));
+function status(){
+ $('progress').textContent='待审 '+rows.filter(x=>x.pending).length+' / '+rows.length+'　·　队列 '+queue.size;
+ $('badge').textContent=(r.conflict?'审核冲突':r.pending?'待审':'已处置')+'　已记录 '+r.review_count+' 次';
+ $('segments').replaceChildren(...segments.map(x=>{let li=document.createElement('li');li.textContent=[x.person,x.role,x.behavior,x.state,x.start+'–'+x.stop].join('  ');return li}));
+}
+function load(i){
+ list.selectedIndex=(i+rows.length)%rows.length;r=rows[list.selectedIndex];v.pause();v.src=r.file;
+ neighbors=rows.filter(t=>t.file===r.file);
+ $('seek').min=r.start;$('seek').max=Math.min(r.end,r.start+r.proxy_frames-r.offset)-1;
+ $('revision').value=r.revision;$('person').value=r.id;$('a').value=r.first;$('b').value=r.stop;
+ for(let id of ['reason','rights','evidence'])$(id).value='';
+ for(let id of ['role','state','behavior','outcome'])$(id).selectedIndex=0;
+ $('occ').checked=$('coexist').checked=false;
+ $('info').textContent='SHA-256 '+r.source_sha256+'　原片 '+r.fps.toFixed(3)+' FPS';
+ $('msg').textContent='';segments=[];status()
+}
+const frame=()=>Math.min(+$('seek').max,Math.round(v.currentTime*r.fps)+r.start-r.offset);
+function jump(f){v.pause();v.currentTime=(Math.max(r.start,Math.min(f,+$('seek').max))-r.start+r.offset+.1)/r.fps}
+v.onloadedmetadata=()=>{full.width=v.videoWidth;full.height=v.videoHeight;v.playbackRate=+$('speed').value;jump(r.first-Math.ceil(3*r.fps))};
+function render(){
+ requestAnimationFrame(render);
+ if(!r||v.readyState<2)return;
+ const f=frame(), t=f/r.fps, w=full.width,h=full.height, c=full.getContext('2d'),d=detail.getContext('2d');
+ $('clock').textContent='帧 '+f+'  ·  '+t.toFixed(3)+' s';$('seek').value=f;
+ c.drawImage(v,0,0);d.clearRect(0,0,300,240);c.font='bold 18px system-ui';
+ for(const x of neighbors){
+   if(f<x.first||f>=x.stop)continue;
+   const [s,l,u,p,b]=x.anchors.reduce((a,b)=>Math.abs(t-a[0])<Math.abs(t-b[0])?a:b);
+   if(Math.abs(t-s)>.25)continue;
+   c.strokeStyle=c.fillStyle=x===r?'#22fff3':'#d0d6df';c.lineWidth=x===r?3:1;c.strokeRect(l*w,u*h,(p-l)*w,(b-u)*h);c.fillText('#'+x.id,l*w,Math.max(20,u*h-5));
+   if(x===r){let a=Math.max((p-l)*w,(b-u)*h,24)*1.65;d.drawImage(v,(p+l)*w/2-.625*a,(b+u)*h/2-.5*a,1.25*a,a,0,0,300,240)}
+ }
+}
+list.onchange=()=>load(list.selectedIndex);$('prev').onclick=()=>load(list.selectedIndex-1);$('next').onclick=()=>load(list.selectedIndex+1);
+$('pending').onclick=()=>{for(let i=1;i<=rows.length;i++){let n=(list.selectedIndex+i)%rows.length;if(rows[n].pending&&!queue.has(rows[n].id))return load(n)}};
+$('play').onclick=()=>v.paused?v.play():v.pause();$('back').onclick=()=>jump(frame()-1);$('forward').onclick=()=>jump(frame()+1);
+$('seek').oninput=()=>jump(+$('seek').value);$('speed').onchange=()=>v.playbackRate=+$('speed').value;
+$('from').onclick=()=>$('a').value=frame();$('to').onclick=()=>$('b').value=frame()+1;
+$('add').onclick=()=>{
+ const x={start:+$('a').value,stop:+$('b').value,person:$('person').value.trim(),role:$('role').value,behavior:$('behavior').value,state:$('state').value,occluded:$('occ').checked};
+ if(!x.person||!Number.isInteger(x.start)||!Number.isInteger(x.stop)||x.start<(segments.at(-1)?.stop??r.start)||x.stop>r.end||x.start>=x.stop||x.state!==({victim:'distress',unknown:'unknown'}[x.role]||'normal')||x.occluded&&x.state!=='unknown')return $('msg').textContent='检查区间、角色及状态';
+ segments.push(x);$('a').value=x.stop;$('msg').textContent='';status();
+};
+$('undo').onclick=()=>{const x=segments.pop();if(x){$('a').value=x.start;$('b').value=x.stop}status()};
+$('save').onclick=()=>{
+ const item={track:r.id,reviewer:$('who').value.trim(),revision:+$('revision').value,revision_reason:$('reason').value.trim(),source_sha256:r.source_sha256,clip_sha256:r.clip_sha256,evidence:$('evidence').value.trim(),rights_evidence:$('rights').value.trim(),coexist:$('coexist').checked,outcome:$('outcome').value,segments:[...segments]};
+ if(!item.reviewer||!item.evidence||!item.rights_evidence&&['annotated','ssl_only'].includes(item.outcome)||Boolean(segments.length)!==(item.outcome==='annotated'))return $('msg').textContent='请检查审核人、证据、权限和分段';
+ queue.set(r.id,item);$('msg').textContent='已加入本次队列';status()
+};
+$('download').onclick=()=>{if(!queue.size)return;let a=document.createElement('a');a.download='review-'+Date.now()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify([...queue.values()],null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+if(rows.length){load(0);render()}else $('progress').textContent='请先执行 review-export 并打开 annotation/index.html';
+</script></html>

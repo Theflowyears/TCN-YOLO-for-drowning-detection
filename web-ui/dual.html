@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>澜眼 · 双路识别复核</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1280px;background:#f3f6f9;color:#102d43;font:15px/1.6 system-ui;padding:24px}
+header,section,.row{display:flex;align-items:center;flex-wrap:wrap;gap:16px}header{justify-content:space-between}
+h1{font-size:24px}a{color:#065999}section,article{background:white;border:1px solid #d8e2ea;border-radius:14px;padding:16px;margin-bottom:16px}
+label{font-weight:600}input,select,button{font:inherit;color:inherit;max-width:100%}select,button{background:#f4f8fb;border:1px solid #bfd0dd;padding:6px;border-radius:6px}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:16px}canvas{display:block;width:100%}
+#preview,#baseline{background:#102d43;border-radius:6px}#seek{width:100%}#events{display:grid;max-height:420px;overflow:auto;gap:6px}
+#views.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#views b{display:block;margin:6px 0}#issues{display:grid;gap:6px;max-height:175px;overflow:auto}
+#issues button{color:#8c2e13;background:#fff4ea}#issues:empty{display:none}
+#controls{gap:10px;margin-bottom:10px;font-size:14px}#stats{border-left:3px solid #2665db;padding-left:10px}
+#controls label{display:flex;align-items:center;gap:4px}#stats{overflow-wrap:anywhere}
+@media(max-width:590px){#views.compare{display:block}}
+button{text-align:left;cursor:pointer}button.red{color:#a32929;background:#ffebeb}button.yellow{color:#825206;background:#fff6d7}
+#note{color:#805321}#stats{white-space:pre-line;font-variant-numeric:tabular-nums}small{color:#506779}
+@media(max-width:810px){main{display:block}body{padding:10px}}
+</style></head>
+<body><header><h1>澜眼　双路识别复核</h1><a href="index.html">返回回放</a></header>
+<p id="note">仅供离线研究。红色表示算法确认，仍需人工核实。请选择双路输出 JSON，原视频可选。</p>
+<section><label>推理记录 <input type="file" id="data" accept=".json"></label>
+<label>本地原视频 <input type="file" id="file" accept="video/*"></label></section>
+<section><select id="clip" aria-label="片段"></select><select id="mode" aria-label="识别方式"></select><select id="track" aria-label="目标"></select></section>
+<main><article><video id="video" hidden muted playsinline></video>
+<div class="row" id="controls"><label>目标框 <select id="box"><option value="box">原始</option><option value="predicted">预测</option><option value="filtered">滤波</option></select></label>
+<label><input type="checkbox" id="link" checked>匹配连线</label>
+<label><input type="checkbox" id="compare" disabled>同帧对比 V2</label>
+<button id="prev">上一观测</button><button id="next">下一观测</button></div>
+<div id="views"><div><b id="caption">当前决策</b><canvas id="preview" width="960" height="540"></canvas></div>
+<div id="reference" hidden><b>V2 冻结对照 · 原始框</b><canvas id="baseline" width="960" height="540"></canvas></div></div>
+<small id="legend">蓝框为运动系统，绿框为视频系统。无预测或滤波记录时显示原始框。两版本的编号独立。</small>
+<input id="seek" type="range" min="0" max="0" value="0" aria-label="逐帧检查">
+<div class="row"><button id="play">播放 / 暂停</button><output id="time"></output>
+<b style="color:#2665db">运动 TCN</b><b style="color:#00876b">视频语义</b><b style="color:#943bab">决策风险</b></div>
+<canvas id="chart" width="960" height="215"></canvas><small>曲线以有效观测为准，空白表示无证据。点击曲线可定位原帧。</small></article>
+<article><b>目标与分歧</b><p id="stats">待载入</p><details id="diagnosis" hidden open><summary>错人及漏报定位</summary><div id="issues"></div></details><b>事件时间线</b><div id="events"></div></article></main>
+<script src="js/dual.js"></script></body></html>

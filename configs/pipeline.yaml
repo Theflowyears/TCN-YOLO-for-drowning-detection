@@ -1,0 +1,13 @@
+# 管线契约参数模板（Task 12/13/14）。值为脚手架默认，实现时以任务 brief 为准。
+detection_mode: auto              # Task 14 / C-2：auto | legacy_3class | person_agnostic（按模型 nc 自动判定）
+min_consecutive: 5                # Task 12：CLI 契约字段名保留；构造状态机时以 min_credit= 传入
+min_credit: 5.0                   # Task 12：积分下限（缺陷 5：漏积分消死区）
+credit_decay_per_frame: 0.5       # Task 12：低于阈值的帧按帧衰减积分，不归零
+min_length: 4                     # Task 13：从 min_length 起发射（缺陷 7 延迟地板的唯一修法）
+cooldown: 8.0
+threshold: 0.65
+
+fusion:                           # Task 14
+  w: 0.6                          # w·logit(p_tcn_cal) + (1-w)·logit(conf_cal)；缺证据取 logit(conf_cal)，不得丢 w 因子
+  yolo_temperature_path: data/manifests/yolo_calibration.json  # Task 10/14：YOLO 支温度（不在 TCN checkpoint）
+  tcn_temperature: 1.0            # Task 10：TCN 支温度

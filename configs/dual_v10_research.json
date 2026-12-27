@@ -1,0 +1,75 @@
+{
+  "schema_version": 10,
+  "architecture": "independent_motion_video",
+  "diagnostic_only": true,
+  "sample_hz": 10,
+  "policy": {
+    "yellow": 0.6,
+    "solo": 0.85,
+    "fast": 0.8,
+    "weight": 0.7,
+    "votes": 8
+  },
+  "v10_options": {
+    "cross_verify": {
+      "enabled": true,
+      "anomaly_confirm": 0.45,
+      "anomaly_veto": 0.25,
+      "anomaly_unknown_yellow": 1.0,
+      "normal_damping": 0.55,
+      "passive_guard": true,
+      "semantic_person_fallback": false
+    },
+    "confinement_aware": true,
+    "water_adaptive": true,
+    "decouple_fast_review": true,
+    "passive_dual_confirm": true,
+    "submersion": {
+      "enabled": true
+    }
+  },
+  "motion": {
+    "detector": {
+      "path": "outputs/experiments/dual_v9/yolo_upgrade/best_wiseft.pt",
+      "sha256": "b9bf6a4c422cba4bd2bdff25fbb89cf74bf63e163fbf588ba017e26ac77aa6f4"
+    },
+    "temporal": {
+      "path": "outputs/experiments/dual_v10/motion_tcn_v10_surface.pth",
+      "sha256": "3edf7046ea9a928b9c6b4233bf31487ed84f306f2b2b31a812e5d8696191291e"
+    },
+    "aerial": {
+      "path": "outputs/experiments/dual_v10/motion_tcn_v10_aerial.pth",
+      "sha256": "86604d43d09f4d143c5944e2b24e4099cc2574d7179c443826c855d1d6a30978"
+    },
+    "normality": {
+      "path": "outputs/experiments/dual_v10/normality_v10.pth",
+      "sha256": "c9dfc9e4149c3c21bd3f726dfb6263e70981f2c0cd82b18ae25a6d99f49c1e28"
+    },
+    "review": {
+      "path": "outputs/experiments/dual_v10/yolo11s_review_ft/best_review.pt",
+      "sha256": "3f99427fefa41133e77fae106441a404f1407bbd950d0af9dfe7dfc1b1cd72ed"
+    },
+    "pose": {
+      "path": "weights/pretrained/yolo11n-pose.onnx",
+      "sha256": "93e2866b0ce678f99b4dd88af0c12e9ea2edf079a361dc2ecbc6226b77ff6408"
+    },
+    "vessel": {
+      "path": "weights/pretrained/yolo26m.pt",
+      "sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
+    }
+  },
+  "semantic": {
+    "detector": {
+      "path": "outputs/experiments/joint_1216/yolov8m_v8_reviewer/detector/weights/best.pt",
+      "sha256": "f16574573edac54b9ca5741cafb116a3ddf82fb2dac2a7eb47c10049ca32fc8c"
+    },
+    "temporal": {
+      "path": "outputs/experiments/dual_v10/semantic_v10.pth",
+      "sha256": "24d771a7ea6e75fbe1fcdade8c2454e6c7d8e475daaf2eea2de4f10c81984199"
+    },
+    "backbones": {
+      "swin3d_t-7615ae03.pth": "7615ae035996b65eb38dad437ae533d2dfcd36f9f89d28c0f0fa7bfb8e6b3130",
+      "r2plus1d_18-91a641e6.pth": "91a641e6c2ab531d1aca5f4321b4d802ec5c3babc15df855cdb6e39c6a1107c8"
+    }
+  }
+}

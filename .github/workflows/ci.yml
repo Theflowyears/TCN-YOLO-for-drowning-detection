@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+
+jobs:
+  unit-tests-and-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install CPU test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy PyYAML Pillow matplotlib opencv-python-headless pytest
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - name: Hygiene checks (weights_only & local paths in src/)
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          bad = []
+          for p in sorted(Path("src").rglob("*.py")):
+              text = p.read_text(encoding="utf-8")
+              if "weights_only=False" in text:
+                  bad.append(f"{p}: weights_only=False")
+              if "C:\\Users\\" in text or "C:/Users/" in text:
+                  bad.append(f"{p}: hardcoded user path")
+          if bad:
+              print("\n".join(bad))
+              sys.exit(1)
+          print("Hygiene check passed.")
+          PY
+      - name: Run core unit tests
+        run: |
+          PYTHONPATH=src:. pytest -q \
+            tests/test_audit_remediation.py \
+            tests/test_dual.py \
+            tests/test_dual_governance.py \
+            tests/test_normality_cross_verify.py \
+            tests/test_v9_algorithms_and_pipeline.py \
+            tests/test_v3_identity_votes.py \
+            tests/test_v3_supervised_v4.py \
+            tests/test_v3_limitations_fixed.py

@@ -1,0 +1,1982 @@
+{
+  "schema_version": "dual_v10_decouple_23seg_v1",
+  "generated_at": "2026-12-25T08:32:16.759249+00:00",
+  "diagnostic_only": true,
+  "thresholds_tuned_on_regression": false,
+  "arms": {
+    "base_oldrev_raw_off": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 71,
+          "false_per_minute": 33.471,
+          "wrong_target": 18,
+          "outside": 53,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "motion": {
+        "yellow": {
+          "hits": 1,
+          "events": 9,
+          "recall": 0.1111,
+          "false_alerts": 49,
+          "false_per_minute": 23.1,
+          "wrong_target": 11,
+          "outside": 38,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "decoupled_frames": 0,
+      "red_by_reason": {},
+      "yellow_by_reason": {
+        "motion": 50,
+        "video_review": 32
+      }
+    },
+    "base_oldrev_raw_on": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 71,
+          "false_per_minute": 33.471,
+          "wrong_target": 18,
+          "outside": 53,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 2,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "motion": {
+        "yellow": {
+          "hits": 1,
+          "events": 9,
+          "recall": 0.1111,
+          "false_alerts": 49,
+          "false_per_minute": 23.1,
+          "wrong_target": 11,
+          "outside": 38,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "decoupled_frames": 56,
+      "red_by_reason": {
+        "agreement": 2
+      },
+      "yellow_by_reason": {
+        "motion": 50,
+        "video_review": 32
+      }
+    },
+    "base_oldrev_full_off": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 69,
+          "false_per_minute": 32.528,
+          "wrong_target": 17,
+          "outside": 52,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "motion": {
+        "yellow": {
+          "hits": 1,
+          "events": 9,
+          "recall": 0.1111,
+          "false_alerts": 47,
+          "false_per_minute": 22.157,
+          "wrong_target": 10,
+          "outside": 37,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "decoupled_frames": 0,
+      "red_by_reason": {},
+      "yellow_by_reason": {
+        "motion": 48,
+        "video_review": 32
+      }
+    },
+    "base_oldrev_full_on": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 69,
+          "false_per_minute": 32.528,
+          "wrong_target": 17,
+          "outside": 52,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 1,
+          "false_per_minute": 0.471,
+          "wrong_target": 1,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "motion": {
+        "yellow": {
+          "hits": 1,
+          "events": 9,
+          "recall": 0.1111,
+          "false_alerts": 47,
+          "false_per_minute": 22.157,
+          "wrong_target": 10,
+          "outside": 37,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "decoupled_frames": 56,
+      "red_by_reason": {
+        "agreement": 1
+      },
+      "yellow_by_reason": {
+        "motion": 48,
+        "video_review": 32
+      }
+    },
+    "base_newrev_raw_off": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 71,
+          "false_per_minute": 33.471,
+          "wrong_target": 18,
+          "outside": 53,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 0,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "motion": {
+        "yellow": {
+          "hits": 1,
+          "events": 9,
+          "recall": 0.1111,
+          "false_alerts": 48,
+          "false_per_minute": 22.628,
+          "wrong_target": 11,
+          "outside": 37,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 0,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "decoupled_frames": 0,
+      "red_by_reason": {
+        "persistent_motion": 2
+      },
+      "yellow_by_reason": {
+        "motion": 49,
+        "video_review": 33
+      }
+    },
+    "base_newrev_raw_on": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 71,
+          "false_per_minute": 33.471,
+          "wrong_target": 18,
+          "outside": 53,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 4,
+          "false_per_minute": 1.886,
+          "wrong_target": 2,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "motion": {
+        "yellow": {
+          "hits": 1,
+          "events": 9,
+          "recall": 0.1111,
+          "false_alerts": 48,
+          "false_per_minute": 22.628,
+          "wrong_target": 11,
+          "outside": 37,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 0,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "decoupled_frames": 30,
+      "red_by_reason": {
+        "agreement": 2,
+        "persistent_motion": 2
+      },
+      "yellow_by_reason": {
+        "motion": 49,
+        "video_review": 33
+      }
+    },
+    "base_newrev_full_off": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 71,
+          "false_per_minute": 33.471,
+          "wrong_target": 17,
+          "outside": 54,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 1,
+          "false_per_minute": 0.471,
+          "wrong_target": 0,
+          "outside": 1,
+          "duplicate": 0
+        }
+      },
+      "motion": {
+        "yellow": {
+          "hits": 1,
+          "events": 9,
+          "recall": 0.1111,
+          "false_alerts": 48,
+          "false_per_minute": 22.628,
+          "wrong_target": 10,
+          "outside": 38,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 1,
+          "false_per_minute": 0.471,
+          "wrong_target": 0,
+          "outside": 1,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "decoupled_frames": 0,
+      "red_by_reason": {
+        "persistent_motion": 1
+      },
+      "yellow_by_reason": {
+        "motion": 49,
+        "video_review": 33
+      }
+    },
+    "base_newrev_full_on": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 71,
+          "false_per_minute": 33.471,
+          "wrong_target": 17,
+          "outside": 54,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 2,
+          "false_per_minute": 0.943,
+          "wrong_target": 1,
+          "outside": 1,
+          "duplicate": 0
+        }
+      },
+      "motion": {
+        "yellow": {
+          "hits": 1,
+          "events": 9,
+          "recall": 0.1111,
+          "false_alerts": 48,
+          "false_per_minute": 22.628,
+          "wrong_target": 10,
+          "outside": 38,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 1,
+          "false_per_minute": 0.471,
+          "wrong_target": 0,
+          "outside": 1,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "decoupled_frames": 30,
+      "red_by_reason": {
+        "agreement": 1,
+        "persistent_motion": 1
+      },
+      "yellow_by_reason": {
+        "motion": 49,
+        "video_review": 33
+      }
+    },
+    "wiseft_newrev_raw_off": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 100,
+          "false_per_minute": 47.142,
+          "wrong_target": 27,
+          "outside": 73,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "motion": {
+        "yellow": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 72,
+          "false_per_minute": 33.943,
+          "wrong_target": 16,
+          "outside": 56,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "decoupled_frames": 0,
+      "red_by_reason": {},
+      "yellow_by_reason": {
+        "motion": 71,
+        "video_review": 40
+      }
+    },
+    "wiseft_newrev_raw_on": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 100,
+          "false_per_minute": 47.142,
+          "wrong_target": 27,
+          "outside": 73,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 1,
+          "false_per_minute": 0.471,
+          "wrong_target": 1,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "motion": {
+        "yellow": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 72,
+          "false_per_minute": 33.943,
+          "wrong_target": 16,
+          "outside": 56,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "decoupled_frames": 35,
+      "red_by_reason": {
+        "agreement": 1
+      },
+      "yellow_by_reason": {
+        "motion": 71,
+        "video_review": 40
+      }
+    },
+    "wiseft_newrev_full_off": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 100,
+          "false_per_minute": 47.142,
+          "wrong_target": 27,
+          "outside": 73,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "motion": {
+        "yellow": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 72,
+          "false_per_minute": 33.943,
+          "wrong_target": 16,
+          "outside": 56,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "decoupled_frames": 0,
+      "red_by_reason": {},
+      "yellow_by_reason": {
+        "motion": 71,
+        "video_review": 40
+      }
+    },
+    "wiseft_newrev_full_on": {
+      "graded": {
+        "yellow": {
+          "hits": 4,
+          "events": 9,
+          "recall": 0.4444,
+          "false_alerts": 100,
+          "false_per_minute": 47.142,
+          "wrong_target": 27,
+          "outside": 73,
+          "duplicate": 7
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "motion": {
+        "yellow": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 72,
+          "false_per_minute": 33.943,
+          "wrong_target": 16,
+          "outside": 56,
+          "duplicate": 0
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "false_per_minute": 0.0,
+          "wrong_target": 0,
+          "outside": 0,
+          "duplicate": 0
+        }
+      },
+      "semantic": {
+        "yellow": {
+          "hits": 3,
+          "events": 9,
+          "recall": 0.3333,
+          "false_alerts": 23,
+          "false_per_minute": 10.843,
+          "wrong_target": 9,
+          "outside": 14,
+          "duplicate": 2
+        },
+        "red": {
+          "hits": 0,
+          "events": 9,
+          "recall": 0.0,
+          "false_alerts": 5,
+          "false_per_minute": 2.357,
+          "wrong_target": 3,
+          "outside": 2,
+          "duplicate": 0
+        }
+      },
+      "yellow_matched": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "red_matched": [],
+      "decoupled_frames": 35,
+      "red_by_reason": {},
+      "yellow_by_reason": {
+        "motion": 71,
+        "video_review": 40
+      }
+    }
+  },
+  "per_event_delta": {
+    "base_oldrev_raw": [
+      {
+        "event_id": 0,
+        "video": "743328.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 1
+        }
+      },
+      {
+        "event_id": 1,
+        "video": "743328.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 2,
+        "video": "954300.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 3,
+        "video": "954300.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 4,
+        "video": "DJI_0804_0010_60m.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 1,
+          "max_solo_votes": 1,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 1,
+          "max_solo_votes": 1,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 5,
+        "video": "741392.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 6,
+        "video": "743307.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 7,
+        "video": "897997.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 8,
+        "video": "880935.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      }
+    ],
+    "base_oldrev_full": [
+      {
+        "event_id": 0,
+        "video": "743328.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 1
+        }
+      },
+      {
+        "event_id": 1,
+        "video": "743328.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 2,
+        "video": "954300.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 3,
+        "video": "954300.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 4,
+        "video": "DJI_0804_0010_60m.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 1,
+          "max_solo_votes": 1,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 1,
+          "max_solo_votes": 1,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 5,
+        "video": "741392.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 6,
+        "video": "743307.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 7,
+        "video": "897997.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 8,
+        "video": "880935.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      }
+    ],
+    "base_newrev_raw": [
+      {
+        "event_id": 0,
+        "video": "743328.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 1,
+        "video": "743328.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 2,
+        "video": "954300.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 3,
+        "video": "954300.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 4,
+        "video": "DJI_0804_0010_60m.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 2
+        }
+      },
+      {
+        "event_id": 5,
+        "video": "741392.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 6,
+        "video": "743307.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 7,
+        "video": "897997.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 8,
+        "video": "880935.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      }
+    ],
+    "base_newrev_full": [
+      {
+        "event_id": 0,
+        "video": "743328.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 1,
+        "video": "743328.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 2,
+        "video": "954300.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 3,
+        "video": "954300.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 4,
+        "video": "DJI_0804_0010_60m.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 2
+        }
+      },
+      {
+        "event_id": 5,
+        "video": "741392.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 6,
+        "video": "743307.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 7,
+        "video": "897997.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 8,
+        "video": "880935.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      }
+    ],
+    "wiseft_newrev_raw": [
+      {
+        "event_id": 0,
+        "video": "743328.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 2
+        }
+      },
+      {
+        "event_id": 1,
+        "video": "743328.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 2,
+        "video": "954300.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 3,
+        "video": "954300.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 4,
+        "video": "DJI_0804_0010_60m.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 4
+        }
+      },
+      {
+        "event_id": 5,
+        "video": "741392.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 2
+        }
+      },
+      {
+        "event_id": 6,
+        "video": "743307.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 7,
+        "video": "897997.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 8,
+        "video": "880935.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      }
+    ],
+    "wiseft_newrev_full": [
+      {
+        "event_id": 0,
+        "video": "743328.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 2
+        }
+      },
+      {
+        "event_id": 1,
+        "video": "743328.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 2,
+        "video": "954300.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 3,
+        "video": "954300.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 4,
+        "video": "DJI_0804_0010_60m.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 4
+        }
+      },
+      {
+        "event_id": 5,
+        "video": "741392.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 2
+        }
+      },
+      {
+        "event_id": 6,
+        "video": "743307.mp4",
+        "off": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": true,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 7,
+        "video": "897997.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      },
+      {
+        "event_id": 8,
+        "video": "880935.mp4",
+        "off": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        },
+        "on": {
+          "hit_yellow": false,
+          "hit_red": false,
+          "max_fast_votes": 0,
+          "max_solo_votes": 0,
+          "decoupled_obs": 0
+        }
+      }
+    ]
+  }
+}

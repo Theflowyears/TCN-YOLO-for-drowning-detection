@@ -1,0 +1,23 @@
+{
+  "schema_version": "phase_d_yolo_dedup_v1",
+  "generated_at": "2026-12-27T04:57:29.498022+00:00",
+  "val_multi_unique_shas": 578,
+  "v9_r6r7": {
+    "input_list": "outputs/experiments/dual_v9/yolo_upgrade/train_r6r7.txt",
+    "output_list": "outputs/experiments/dual_v10/phase_d/train_r6r7_dedup.txt",
+    "input_count": 7404,
+    "kept_unique_count": 7391,
+    "duplicates_removed": 13,
+    "val_overlaps_removed": 0,
+    "missing_files": 0
+  },
+  "v10_r6r7r8": {
+    "input_list": "outputs/experiments/dual_v10/yolo11s_review_ft/train_r6r7r8.txt",
+    "output_list": "outputs/experiments/dual_v10/phase_d/train_r6r7r8_dedup.txt",
+    "input_count": 6862,
+    "kept_unique_count": 6822,
+    "duplicates_removed": 40,
+    "val_overlaps_removed": 0,
+    "missing_files": 0
+  }
+}

@@ -1,0 +1,735 @@
+{
+  "schema_version": "tim_phase2_sota_v1",
+  "generated_at": "2026-12-25T19:32:54.543015+00:00",
+  "balanced_count": 1208,
+  "balanced_pos": 513,
+  "balanced_neg": 695,
+  "v10_reference": {
+    "V10_TCN_cal": {
+      "roc_auc": 0.7821,
+      "thr_50": {
+        "balanced_accuracy": 0.7361,
+        "precision": 0.6881,
+        "recall": 0.7096,
+        "f1": 0.6987,
+        "fpr": 0.2374
+      },
+      "thr_60": {
+        "balanced_accuracy": 0.7426,
+        "precision": 0.7146,
+        "recall": 0.6881,
+        "f1": 0.7011,
+        "fpr": 0.2029
+      },
+      "thr_80": {
+        "balanced_accuracy": 0.7122,
+        "precision": 0.7363,
+        "recall": 0.577,
+        "f1": 0.647,
+        "fpr": 0.1525
+      }
+    },
+    "V10_Semantic_cal": {
+      "roc_auc": 0.9004,
+      "thr_50": {
+        "balanced_accuracy": 0.8221,
+        "precision": 0.7729,
+        "recall": 0.8226,
+        "f1": 0.797,
+        "fpr": 0.1784
+      },
+      "thr_60": {
+        "balanced_accuracy": 0.8168,
+        "precision": 0.8159,
+        "recall": 0.7602,
+        "f1": 0.7871,
+        "fpr": 0.1266
+      },
+      "thr_80": {
+        "balanced_accuracy": 0.7388,
+        "precision": 0.8679,
+        "recall": 0.538,
+        "f1": 0.6643,
+        "fpr": 0.0604
+      }
+    },
+    "V10_Joint_water_adaptive_cal": {
+      "roc_auc": 0.8763,
+      "thr_50": {
+        "balanced_accuracy": 0.7844,
+        "precision": 0.75,
+        "recall": 0.7544,
+        "f1": 0.7522,
+        "fpr": 0.1856
+      },
+      "thr_60": {
+        "balanced_accuracy": 0.7829,
+        "precision": 0.7792,
+        "recall": 0.7154,
+        "f1": 0.7459,
+        "fpr": 0.1496
+      },
+      "thr_80": {
+        "balanced_accuracy": 0.7548,
+        "precision": 0.8792,
+        "recall": 0.5673,
+        "f1": 0.6896,
+        "fpr": 0.0576
+      }
+    },
+    "V10_Joint_water_adaptive_q95cv": {
+      "roc_auc": 0.8791,
+      "thr_50": {
+        "balanced_accuracy": 0.7997,
+        "precision": 0.8118,
+        "recall": 0.7232,
+        "f1": 0.7649,
+        "fpr": 0.1237
+      },
+      "thr_60": {
+        "balanced_accuracy": 0.7644,
+        "precision": 0.8364,
+        "recall": 0.6179,
+        "f1": 0.7108,
+        "fpr": 0.0892
+      },
+      "thr_80": {
+        "balanced_accuracy": 0.6367,
+        "precision": 0.8857,
+        "recall": 0.3021,
+        "f1": 0.4506,
+        "fpr": 0.0288
+      }
+    }
+  },
+  "motion_baselines": {
+    "MLP_Flat": {
+      "platt": [
+        0.75,
+        -0.6555
+      ],
+      "auroc": 0.775,
+      "bal_acc": 0.6923,
+      "recall": 0.6881,
+      "fpr": 0.3036,
+      "f1": 0.6555,
+      "group_macro_bal_acc": 0.6112,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.5429,
+          "bal_acc": 0.5371,
+          "fpr": 0.5507,
+          "f1": 0.3896
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.577,
+          "bal_acc": 0.4809,
+          "fpr": 0.1054,
+          "f1": 0.0989
+        },
+        "pool_indoor": {
+          "auroc": 0.7738,
+          "bal_acc": 0.6644,
+          "fpr": 0.5556,
+          "f1": 0.9155
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.8394,
+          "bal_acc": 0.6899,
+          "fpr": 0.571,
+          "f1": 0.7407
+        }
+      },
+      "params_K": 10.63
+    },
+    "BiLSTM_2L": {
+      "platt": [
+        0.75,
+        0.03594
+      ],
+      "auroc": 0.7409,
+      "bal_acc": 0.6635,
+      "recall": 0.6881,
+      "fpr": 0.3612,
+      "f1": 0.6321,
+      "group_macro_bal_acc": 0.6456,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.5966,
+          "bal_acc": 0.6404,
+          "fpr": 0.5942,
+          "f1": 0.4884
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.5329,
+          "bal_acc": 0.5024,
+          "fpr": 0.1892,
+          "f1": 0.2261
+        },
+        "pool_indoor": {
+          "auroc": 0.7054,
+          "bal_acc": 0.5883,
+          "fpr": 0.6111,
+          "f1": 0.8562
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.6654,
+          "bal_acc": 0.6657,
+          "fpr": 0.5795,
+          "f1": 0.7183
+        }
+      },
+      "params_K": 168.26
+    },
+    "GRU_2L_causal": {
+      "platt": [
+        0.75,
+        0.04435
+      ],
+      "auroc": 0.747,
+      "bal_acc": 0.6653,
+      "recall": 0.6472,
+      "fpr": 0.3165,
+      "f1": 0.6235,
+      "group_macro_bal_acc": 0.5981,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.5978,
+          "bal_acc": 0.6422,
+          "fpr": 0.5072,
+          "f1": 0.4872
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.608,
+          "bal_acc": 0.4874,
+          "fpr": 0.1595,
+          "f1": 0.1706
+        },
+        "pool_indoor": {
+          "auroc": 0.7147,
+          "bal_acc": 0.6666,
+          "fpr": 0.4259,
+          "f1": 0.8455
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.5963,
+          "bal_acc": 0.6604,
+          "fpr": 0.5597,
+          "f1": 0.7086
+        }
+      },
+      "params_K": 52.16
+    },
+    "ResNet1D_3B": {
+      "platt": [
+        0.75,
+        0.29878
+      ],
+      "auroc": 0.7269,
+      "bal_acc": 0.6668,
+      "recall": 0.653,
+      "fpr": 0.3194,
+      "f1": 0.6262,
+      "group_macro_bal_acc": 0.6733,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.66,
+          "bal_acc": 0.6621,
+          "fpr": 0.5507,
+          "f1": 0.506
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.5183,
+          "bal_acc": 0.5272,
+          "fpr": 0.2216,
+          "f1": 0.2925
+        },
+        "pool_indoor": {
+          "auroc": 0.7217,
+          "bal_acc": 0.6682,
+          "fpr": 0.4259,
+          "f1": 0.8476
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.6121,
+          "bal_acc": 0.6141,
+          "fpr": 0.4773,
+          "f1": 0.6354
+        }
+      },
+      "params_K": 77.12
+    },
+    "Transformer_2L_causal": {
+      "platt": [
+        0.75,
+        -0.13254
+      ],
+      "auroc": 0.7262,
+      "bal_acc": 0.6829,
+      "recall": 0.7154,
+      "fpr": 0.3496,
+      "f1": 0.6536,
+      "group_macro_bal_acc": 0.5924,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.6178,
+          "bal_acc": 0.6902,
+          "fpr": 0.5362,
+          "f1": 0.5301
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.5906,
+          "bal_acc": 0.458,
+          "fpr": 0.2108,
+          "f1": 0.1485
+        },
+        "pool_indoor": {
+          "auroc": 0.8185,
+          "bal_acc": 0.6506,
+          "fpr": 0.5926,
+          "f1": 0.9193
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.5336,
+          "bal_acc": 0.6885,
+          "fpr": 0.5739,
+          "f1": 0.7399
+        }
+      },
+      "params_K": 71.23
+    },
+    "Vanilla_TCN_d111": {
+      "platt": [
+        0.75,
+        0.19741
+      ],
+      "auroc": 0.7881,
+      "bal_acc": 0.7315,
+      "recall": 0.7018,
+      "fpr": 0.2388,
+      "f1": 0.693,
+      "group_macro_bal_acc": 0.6635,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.9046,
+          "bal_acc": 0.7926,
+          "fpr": 0.2899,
+          "f1": 0.6462
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.5553,
+          "bal_acc": 0.5283,
+          "fpr": 0.227,
+          "f1": 0.2969
+        },
+        "pool_indoor": {
+          "auroc": 0.789,
+          "bal_acc": 0.78,
+          "fpr": 0.3148,
+          "f1": 0.92
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.8278,
+          "bal_acc": 0.7929,
+          "fpr": 0.3068,
+          "f1": 0.8028
+        }
+      }
+    }
+  },
+  "video_baselines": {
+    "Swin3D_T_wide_22x": {
+      "platt": [
+        0.7512,
+        0.26657
+      ],
+      "auroc": 0.8548,
+      "bal_acc": 0.774,
+      "recall": 0.7797,
+      "fpr": 0.2317,
+      "f1": 0.7449,
+      "group_macro_bal_acc": 0.699,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.7289,
+          "bal_acc": 0.6304,
+          "fpr": 0.4058,
+          "f1": 0.4706
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.7984,
+          "bal_acc": 0.6517,
+          "fpr": 0.1892,
+          "f1": 0.4889
+        },
+        "pool_indoor": {
+          "auroc": 0.6716,
+          "bal_acc": 0.6496,
+          "fpr": 0.5741,
+          "f1": 0.9085
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.9063,
+          "bal_acc": 0.8198,
+          "fpr": 0.1733,
+          "f1": 0.8129
+        }
+      }
+    },
+    "Swin3D_T_tight_165x": {
+      "platt": [
+        0.7952,
+        0.26774
+      ],
+      "auroc": 0.8628,
+      "bal_acc": 0.7871,
+      "recall": 0.7914,
+      "fpr": 0.2173,
+      "f1": 0.7589,
+      "group_macro_bal_acc": 0.6781,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.7059,
+          "bal_acc": 0.6304,
+          "fpr": 0.4058,
+          "f1": 0.4706
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.8135,
+          "bal_acc": 0.7091,
+          "fpr": 0.2162,
+          "f1": 0.5686
+        },
+        "pool_indoor": {
+          "auroc": 0.6424,
+          "bal_acc": 0.6391,
+          "fpr": 0.5,
+          "f1": 0.8547
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.9471,
+          "bal_acc": 0.8721,
+          "fpr": 0.1392,
+          "f1": 0.8688
+        }
+      }
+    },
+    "R2Plus1D_18_wide_22x": {
+      "platt": [
+        0.85963,
+        0.29561
+      ],
+      "auroc": 0.8891,
+      "bal_acc": 0.8169,
+      "recall": 0.7992,
+      "fpr": 0.1655,
+      "f1": 0.79,
+      "group_macro_bal_acc": 0.7519,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.939,
+          "bal_acc": 0.8641,
+          "fpr": 0.1884,
+          "f1": 0.7458
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.8599,
+          "bal_acc": 0.7747,
+          "fpr": 0.1595,
+          "f1": 0.6597
+        },
+        "pool_indoor": {
+          "auroc": 0.6639,
+          "bal_acc": 0.5694,
+          "fpr": 0.7407,
+          "f1": 0.9054
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.9242,
+          "bal_acc": 0.8243,
+          "fpr": 0.0938,
+          "f1": 0.8053
+        }
+      }
+    },
+    "Ours_DualScale_2048d": {
+      "platt": [
+        0.77725,
+        0.33909
+      ],
+      "auroc": 0.9004,
+      "bal_acc": 0.8221,
+      "recall": 0.8226,
+      "fpr": 0.1784,
+      "f1": 0.797,
+      "group_macro_bal_acc": 0.7211,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.8182,
+          "bal_acc": 0.6803,
+          "fpr": 0.3478,
+          "f1": 0.5231
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.8582,
+          "bal_acc": 0.7493,
+          "fpr": 0.173,
+          "f1": 0.625
+        },
+        "pool_indoor": {
+          "auroc": 0.6874,
+          "bal_acc": 0.6728,
+          "fpr": 0.537,
+          "f1": 0.9154
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.9688,
+          "bal_acc": 0.8919,
+          "fpr": 0.0966,
+          "f1": 0.8872
+        }
+      }
+    },
+    "r3d_18": {
+      "platt": [
+        0.75,
+        0.40903
+      ],
+      "auroc": 0.8338,
+      "bal_acc": 0.7415,
+      "recall": 0.7349,
+      "fpr": 0.2518,
+      "f1": 0.708,
+      "group_macro_bal_acc": 0.6706,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.8321,
+          "bal_acc": 0.7491,
+          "fpr": 0.3768,
+          "f1": 0.5915
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.8522,
+          "bal_acc": 0.7539,
+          "fpr": 0.2459,
+          "f1": 0.6196
+        },
+        "pool_indoor": {
+          "auroc": 0.6363,
+          "bal_acc": 0.584,
+          "fpr": 0.6481,
+          "f1": 0.8721
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.7816,
+          "bal_acc": 0.6893,
+          "fpr": 0.1307,
+          "f1": 0.6171
+        }
+      },
+      "complexity": {
+        "params_M": 33.371,
+        "gflops_16f": 81.564,
+        "input_size": 112,
+        "embed_dim": 512
+      }
+    },
+    "mc3_18": {
+      "platt": [
+        0.75006,
+        0.30782
+      ],
+      "auroc": 0.8704,
+      "bal_acc": 0.7903,
+      "recall": 0.7778,
+      "fpr": 0.1971,
+      "f1": 0.7607,
+      "group_macro_bal_acc": 0.7013,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.8261,
+          "bal_acc": 0.7228,
+          "fpr": 0.3043,
+          "f1": 0.5714
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.8243,
+          "bal_acc": 0.7344,
+          "fpr": 0.173,
+          "f1": 0.6056
+        },
+        "pool_indoor": {
+          "auroc": 0.7697,
+          "bal_acc": 0.6435,
+          "fpr": 0.5926,
+          "f1": 0.9113
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.866,
+          "bal_acc": 0.756,
+          "fpr": 0.1506,
+          "f1": 0.7261
+        }
+      },
+      "complexity": {
+        "params_M": 11.695,
+        "gflops_16f": 86.927,
+        "input_size": 112,
+        "embed_dim": 512
+      }
+    },
+    "s3d": {
+      "platt": [
+        0.75,
+        0.26773
+      ],
+      "auroc": 0.8584,
+      "bal_acc": 0.7743,
+      "recall": 0.7817,
+      "fpr": 0.2331,
+      "f1": 0.7454,
+      "group_macro_bal_acc": 0.6817,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.8454,
+          "bal_acc": 0.7491,
+          "fpr": 0.3768,
+          "f1": 0.5915
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.7923,
+          "bal_acc": 0.6748,
+          "fpr": 0.2324,
+          "f1": 0.5235
+        },
+        "pool_indoor": {
+          "auroc": 0.6794,
+          "bal_acc": 0.6197,
+          "fpr": 0.6481,
+          "f1": 0.9135
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.8943,
+          "bal_acc": 0.8099,
+          "fpr": 0.1165,
+          "f1": 0.7908
+        }
+      },
+      "complexity": {
+        "params_M": 8.32,
+        "gflops_16f": 36.311,
+        "input_size": 224,
+        "embed_dim": 1024
+      }
+    },
+    "mvit_v2_s": {
+      "platt": [
+        0.77561,
+        0.2622
+      ],
+      "auroc": 0.9006,
+      "bal_acc": 0.8071,
+      "recall": 0.807,
+      "fpr": 0.1928,
+      "f1": 0.7804,
+      "group_macro_bal_acc": 0.6559,
+      "by_water": {
+        "aerial_sea": {
+          "auroc": 0.8152,
+          "bal_acc": 0.7455,
+          "fpr": 0.2174,
+          "f1": 0.6071
+        },
+        "open_ocean_choppy": {
+          "auroc": 0.8302,
+          "bal_acc": 0.6961,
+          "fpr": 0.1973,
+          "f1": 0.5524
+        },
+        "pool_indoor": {
+          "auroc": 0.7859,
+          "bal_acc": 0.6779,
+          "fpr": 0.5,
+          "f1": 0.9015
+        },
+        "river_reservoir_murky": {
+          "auroc": 0.9906,
+          "bal_acc": 0.9419,
+          "fpr": 0.0824,
+          "f1": 0.9403
+        }
+      },
+      "complexity": {
+        "params_M": 34.538,
+        "gflops_16f": 128.821,
+        "input_size": 224,
+        "embed_dim": 768
+      }
+    }
+  },
+  "best_external_motion": "Vanilla_TCN_d111",
+  "best_external_video": "mvit_v2_s",
+  "bootstrap_ci_95": {
+    "ours_sem_minus_mvit_v2_s": {
+      "n_boot": 2000,
+      "auroc_mean": 0.8997,
+      "auroc_ci95": [
+        0.8444,
+        0.9437
+      ],
+      "delta_mean": 0.0011,
+      "delta_ci95": [
+        -0.0319,
+        0.0387
+      ],
+      "significant_gt_zero": false
+    },
+    "ours_sem_minus_Vanilla_TCN_d111": {
+      "n_boot": 2000,
+      "auroc_mean": 0.8997,
+      "auroc_ci95": [
+        0.8444,
+        0.9437
+      ],
+      "delta_mean": 0.1124,
+      "delta_ci95": [
+        0.0398,
+        0.1976
+      ],
+      "significant_gt_zero": true
+    },
+    "ci_r3d_18": {
+      "n_boot": 2000,
+      "auroc_mean": 0.833,
+      "auroc_ci95": [
+        0.7607,
+        0.8933
+      ]
+    },
+    "ci_mc3_18": {
+      "n_boot": 2000,
+      "auroc_mean": 0.8692,
+      "auroc_ci95": [
+        0.8003,
+        0.9257
+      ]
+    },
+    "ci_s3d": {
+      "n_boot": 2000,
+      "auroc_mean": 0.8575,
+      "auroc_ci95": [
+        0.7881,
+        0.9122
+      ]
+    },
+    "ci_mvit_v2_s": {
+      "n_boot": 2000,
+      "auroc_mean": 0.8986,
+      "auroc_ci95": [
+        0.838,
+        0.9436
+      ]
+    }
+  },
+  "runtime_seconds": 1073.91
+}
