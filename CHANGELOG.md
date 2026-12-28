@@ -4,6 +4,22 @@ All notable releases of **TCN-YOLO-for-drowning-detection** are documented below
 
 ---
 
+## v2.1.0 (2026-12-28) — V11 Calibration, Decision-Layer Fixes & Honest Negative Ablations
+
+Zero-retraining release iteration: production detector/TCN/semantic weights are byte-identical to `v2.0.0` (SHA-256 pinned in `results/v11_deployment_config.json`); all gains come from calibration and decision-layer fixes, validated under the same source-isolated group-OOF protocol.
+
+### Key Changes
+- **Pool-guarded nested Platt calibration (Batch 1)**: relaxing the slope clamp to `a_lo=0.20` and guarding the map to indoor-pool clips cuts nested pool TCN ECE `0.1228 → 0.0316` (ΔECE `+0.0912`, 95% CI `[+0.00007, +0.09936]`; ΔNLL `+0.0827`, CI `[+0.0116, +0.1601]`); unguarded application regresses indoor ECE (ΔECE `−0.068`) and is rejected.
+- **Camera-shift registry wired into DCSW (Batch 1)**: removes the last pure-negative submersion false alarm (`1/0 → 0/0`) with all other alerts unchanged.
+- **Leak-free pool-hybrid operating points (Phase B)**: `pool_hybrid_platt_map` restores `8/11` overall and `4/6` Tier-1 Red recall on the frozen 13-video replay (45 vs. 43 Red FAs); opt-in `0.75×`-FPR profile cuts Red FAs by `34.9%` (28 live) at the cost of one Tier-1 hit (`3/6`). Profiles exported as `operating_point_profiles` with `pool_hybrid_platt_map` as the recall-calibrated default.
+- **C3 logit-space cross-verification damping (Batch 2.5, release winner)**: `p=1.0` yields the only CI-proven joint gain ΔBrier `+0.00653` (CI `[+0.00070, +0.01286]`); ECE `0.0729 → 0.0539`, NLL `0.4324 → 0.4171`, BalAcc `80.30% → 81.46%`, F1 `0.7649 → 0.7814`, AUROC unchanged (`0.8940 → 0.8948`). Stronger `p=1.5` damping rejected for significant open-ocean/murky-river AUROC regressions.
+- **Honest negative results (Batch 2 + Stage 2)**: four physics-augmented retraining ablations show no significant group-OOF gain; a live 13-video re-extraction with the best retrained (C6) weights loses a Tier-1 Red hit and raises Red FAs (50 vs. 43), so the retraining route is officially closed and original weights retained.
+- **Sanitized results archive**: `results/` expanded from 12 to **18** JSON summaries (6 new V11 reports incl. the final deployment config with weight hashes, full-fit Platt maps, and CV policy).
+- **Tests & CI**: added `tests/test_v11_batch1_fixes.py`, `test_v11_batch2_fixes.py`, `test_v11_batch25_fixes.py`, `test_v11_production_export.py`; GitHub Actions core suite expanded from 8 to 12 files (local full core suite: 15 files, 223 tests passing).
+- **Papers**: C3 ablation prose added to the calibration-metrology subsections of all three manuscripts (EN 12 pp / ZH 10 pp / PKU-core 11 pp preserved); frozen V10 tables/figures untouched.
+
+---
+
 ## v2.0.0 (2026-12-27) — Dual-Branch Motion-Semantic Architecture & Zero-Leakage Release
 
 Major algorithmic and engineering upgrade supporting the manuscript *"Dual-Branch Motion-Semantic Visual Measurement and Regime-Adaptive Alerting for Multi-Condition Drowning Monitoring"*. The prior single-branch snapshot (`v1.0.0-snapshot`) is preserved on Git tag `v1.0.0-legacy`.

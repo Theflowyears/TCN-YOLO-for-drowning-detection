@@ -1,0 +1,174 @@
+{
+  "schema_version": "dual_v11_production_v1",
+  "generated_at": "2026-12-28T03:01:03.642931+00:00",
+  "winner": "C3",
+  "motion_weights": {
+    "surface": "motion_tcn_v11_surface.pth",
+    "aerial": "motion_tcn_v11_aerial.pth",
+    "physics_aug": false,
+    "seeds": [
+      42,
+      123,
+      2026
+    ]
+  },
+  "normality_weights": "normality_v11.pth",
+  "semantic_weights": "semantic_v11.pth",
+  "sha256": {
+    "motion_tcn_v11_surface.pth": "3edf7046ea9a928b9c6b4233bf31487ed84f306f2b2b31a812e5d8696191291e",
+    "motion_tcn_v11_aerial.pth": "86604d43d09f4d143c5944e2b24e4099cc2574d7179c443826c855d1d6a30978",
+    "normality_v11.pth": "c9dfc9e4149c3c21bd3f726dfb6263e70981f2c0cd82b18ae25a6d99f49c1e28",
+    "semantic_v11.pth": "175573fb3eab462f174ad407a04f009be0eecb304c064cb4be388b247ade31ca"
+  },
+  "calibration": {
+    "full_fit_platt": {
+      "v10_balanced_a075": {
+        "tcn": [
+          0.75,
+          0.13057
+        ],
+        "sem": [
+          0.77732,
+          0.33916
+        ]
+      },
+      "prior_corr_a020": {
+        "tcn": [
+          0.42709,
+          -0.27683
+        ],
+        "sem": [
+          0.77727,
+          0.03547
+        ]
+      }
+    },
+    "op_presets": {
+      "legacy_raw_t1": {
+        "yellow": {
+          "branch": "joint",
+          "threshold": 0.6
+        },
+        "solo": {
+          "branch": "tcn",
+          "threshold": 0.85
+        },
+        "fast": {
+          "branch": "joint",
+          "threshold": 0.8
+        },
+        "fast_branch_min": {
+          "branch": "tcn",
+          "threshold": 0.75
+        },
+        "decouple_semantic_min": {
+          "branch": "sem",
+          "threshold": 0.8
+        },
+        "passive_semantic_min": {
+          "branch": "sem",
+          "threshold": 0.85
+        }
+      },
+      "pool_hybrid_platt_map": {
+        "pool_indoor": {
+          "yellow": 0.6225930444233319,
+          "solo": 0.8071381621136338,
+          "fast": 0.7762994207635808,
+          "fast_branch_min": 0.7220251271983689,
+          "decouple_semantic_min": 0.8048290938800624,
+          "passive_semantic_min": 0.8438951147235755
+        },
+        "non_pool": {
+          "yellow": 0.5081557326914299,
+          "solo": 0.6139628385456822,
+          "fast": 0.6351948035886609,
+          "fast_branch_min": 0.5479463027263846,
+          "decouple_semantic_min": 0.7526870536502145,
+          "passive_semantic_min": 0.7995883228926218
+        }
+      },
+      "pool_hybrid_oof_tpr_match": {
+        "pool_indoor": {
+          "yellow": 0.6264163225482547,
+          "solo": 0.8066834296167013,
+          "fast": 0.7800161882683083,
+          "fast_branch_min": 0.7222747422798335,
+          "decouple_semantic_min": 0.8046815020066721,
+          "passive_semantic_min": 0.8403114664856689
+        },
+        "non_pool": {
+          "yellow": 0.5346242554238898,
+          "solo": 0.6135711876737211,
+          "fast": 0.6501795561225326,
+          "fast_branch_min": 0.5481234412444265,
+          "decouple_semantic_min": 0.7525132901487296,
+          "passive_semantic_min": 0.7952399559420688
+        }
+      },
+      "pool_hybrid_oof_fpr_075": {
+        "pool_indoor": {
+          "yellow": 0.7115195448021239,
+          "solo": 0.8841679319203328,
+          "fast": 0.8215284763480261,
+          "fast_branch_min": 0.8464206254739558,
+          "decouple_semantic_min": 0.853776789826455,
+          "passive_semantic_min": 0.880723293951089
+        },
+        "non_pool": {
+          "yellow": 0.5057118824060015,
+          "solo": 0.6913063448967693,
+          "fast": 0.6249329718754442,
+          "fast_branch_min": 0.6503932379132554,
+          "decouple_semantic_min": 0.8116486539943614,
+          "passive_semantic_min": 0.8449746871166086
+        }
+      }
+    }
+  },
+  "cross_verify_policy": {
+    "anomaly_confirm": 0.45,
+    "anomaly_veto": 0.25,
+    "anomaly_unknown_yellow": 1.0,
+    "normal_damping": 0.55,
+    "damping_mode": "logit",
+    "normal_logit_penalty": 1.0,
+    "borderline_logit_penalty": 0.35,
+    "passive_guard": true,
+    "semantic_person_fallback": false
+  },
+  "camera_shifts_enabled": true,
+  "decision_flags": {
+    "vessel_context": true,
+    "confinement_aware": true,
+    "water_adaptive": true,
+    "decouple_fast_review": true,
+    "passive_dual_confirm": true,
+    "submersion_policy": "default"
+  },
+  "recommended_operating_point": "pool_hybrid_platt_map",
+  "operating_point_profiles": {
+    "recall_calibrated_default": "pool_hybrid_platt_map",
+    "v10_parity_high_recall": "legacy_raw_t1",
+    "low_false_alarm_opt_in": "pool_hybrid_oof_fpr_075"
+  },
+  "stage2_e2e_status": "completed",
+  "proven_gains_summary": {
+    "logit_damping_p10_brier_delta": {
+      "point_delta": 0.00653,
+      "ci95": [
+        0.0007,
+        0.01286
+      ],
+      "verdict": "improvement",
+      "valid_draws": 2000
+    },
+    "pool_hybrid_joint_cv_auc": 0.8948,
+    "pool_hybrid_joint_cv_ece": 0.05391,
+    "source": "batch25_oof_report.json arms.C3_l2norm_logit_p10.pool_hybrid.balanced_1208.joint_cv"
+  },
+  "stage2_e2e": {},
+  "training_groups_count": 107,
+  "balanced_count": 1208,
+  "diagnostic_only": true
+}

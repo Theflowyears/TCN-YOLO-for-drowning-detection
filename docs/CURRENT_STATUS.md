@@ -1,6 +1,6 @@
 # 项目当前权威状态快照（CURRENT_STATUS）
 
-> 更新日期：2026-12-27 | 分支：`codex/joint-rescue-v3` | 状态：**研究原型（未完成正式盲测验收，禁止作为真实生命安全救援确认依据）**
+> 更新日期：2026-12-28 | 分支：`codex/joint-rescue-v3` | 状态：**研究原型（未完成正式盲测验收，禁止作为真实生命安全救援确认依据）**
 
 ## 1. 配置与权重角色区分
 
@@ -27,7 +27,16 @@
 - **Phase B（三套论文勘误与重编）**：修正错误目标红误报 `+10/+10`（总 `+20`）、YOLO11s `α=1.00` 纯微调 vs `α=0.70` 插值归因、补齐强制声明（Funding/COI/Ethics/Data & Code/AI Disclosure）、统一 BibTeX/图表/字体/页数（IEEE TIM 英文稿保持 12 页）。
 - **Phase C（安全/Bug/测试/CI）**：修复 `run_dual.py` 盲测路径穿越、`dual_calibration.py` 命令白名单、`dual_v3/v10` 配置路由、`confinement.py` 多目标光流补偿、`SubmersionWatchdog` 空帧推进与重浮半径上限、`joint.py` 有效帧掩码与 `normality` 参数校验、`dual.py` 30 Hz 时间戳投票、`normality.py` 空掩码与 `groups_target`、`video_clip.py` 灰度图与线程锁、新增 `tests/test_audit_remediation.py` 与 `.github/workflows/ci.yml`。
 
-## 4. 历史快照文档索引
+## 4. V11 / C3 发布迭代（v2.1.0，2026-12-28）
+
+- **零重训发布**：生产权重与 V10/v2.0.0 字节一致（SHA-256 固化于 `outputs/experiments/dual_v11/production_final/v11_deployment_config.json`，脱敏副本 `results/v11_deployment_config.json`）；收益全部来自校准与决策层修复。
+- **Batch 1**：泳池守卫嵌套 Platt（`a_lo=0.20`）使泳池 TCN ECE `0.1228→0.0316`（ΔECE `+0.0912`，CI `[+0.00007,+0.09936]`）；相机偏移注册表接入 DCSW，潜没误报 `1/0→0/0`。
+- **Phase B**：无泄漏泳池混合工作点 `pool_hybrid_platt_map`（默认）恢复 `8/11` 与 `4/6` Tier-1 红报召回（回放红误报 45 对 43）；可选 `0.75×` FPR 档红误报降 `34.9%`（实测 28）但 Tier-1 `3/6`。
+- **C3（发布胜者）**：logit 域交叉核验阻尼 `p=1.0`，唯一 CI 显著联合收益 ΔBrier `+0.00653`（CI `[+0.00070,+0.01286]`）；ECE `0.0729→0.0539`、BalAcc `80.30%→81.46%`、AUROC 无显著变化；`p=1.5` 因远海/浑浊河流 AUROC 显著回退被否决。
+- **诚实阴性结果**：四组物理增强重训无显著 OOF 收益；13 段实测重抽取否决 C6 重训权重（丢失 ud_09 Tier-1 红报，红误报 50 对 43），重训路线关闭。
+- **测试**：本地核心套件 15 文件 223 通过；CI 核心清单扩至 12 文件。第 2 节 V10 冻结表保持不变（V11 数字见 `results/v11_*.json`）。
+
+## 5. 历史快照文档索引
 
 以下文档保留原始时间戳，顶部已加历史快照提示：
 - [audit-1215.md](audit-1215.md)（2026-12-15 `dee2fac` 审计）

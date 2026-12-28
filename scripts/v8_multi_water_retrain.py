@@ -17,6 +17,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 import gc
 import json
+import math
 from pathlib import Path
 import sys
 import time
@@ -76,6 +77,101 @@ def infer_water_condition(group: str, view: str) -> str:
     return "open_ocean_choppy"
 
 
+def apply_physics_preserving_aug(bx: torch.Tensor, bm: torch.Tensor, aug_gen: torch.Generator) -> tuple[torch.Tensor, torch.Tensor]:
+    """Physics-consistent augmentation (audit #1): modifies bx/bm IN PLACE.
+
+    - Appearance: shared brightness shift keeps ch2-ch3 body-water contrast;
+      multiplicative jitter on std/edge channels; ch0/ch22/ch23/ch30/ch31 untouched.
+    - Flow: one coherent scale on ch8..15 preserves excess-flow relations; small
+      shared wave-background offset on inner/outer speeds (clamped >= 0).
+    - Direction histogram ch16..21: renormalized simplex noise only on has_flow frames.
+    - Kinematics ch24..27: ONE trajectory-level speed scale (keeps speed=hypot(dx,dy)
+      and cumsum straightness intact); ch28/29 gentle coherent scale, jitter stays >= 0.
+    - Dropout: dropped-frame displacement (dx*gap, dy*gap) merged into next valid
+      frame so cumsum net displacement is conserved.
+    """
+    dev = bx.device
+    B, T, _ = bx.shape
+    do_aug = torch.rand((B,), generator=aug_gen, device=dev) < 0.50
+    if do_aug.any():
+        k = int(do_aug.sum())
+        sub = bx[do_aug]
+        # shared brightness shift on body & water gray means (interior-safe clamp)
+        delta_gray = (torch.rand((k, 1, 1), generator=aug_gen, device=dev) - 0.5) * 0.16
+        both = sub[:, :, 2:4] + delta_gray
+        interior = (both > 0.0) & (both < 1.0)
+        shifted = torch.where(interior.all(dim=-1, keepdim=True), both, sub[:, :, 2:4])
+        sub[:, :, 2:4] = shifted
+        # log box size jitter
+        size_j = (torch.rand((k, 1, 1), generator=aug_gen, device=dev) - 0.5) * 0.06
+        sub[:, :, 1:2] = (sub[:, :, 1:2] + size_j).clamp(0.0, 1.0)
+        # gray std & edge multiplicative jitter
+        se_scale = (1.0 + 0.08 * torch.randn((k, 1, 4), generator=aug_gen, device=dev)).clamp(0.80, 1.20)
+        sub[:, :, 4:8] = sub[:, :, 4:8] * se_scale
+        # coherent flow scale + shared wave-bg offset on inner/outer speeds
+        flow_scale = 0.88 + 0.24 * torch.rand((k, 1, 1), generator=aug_gen, device=dev)
+        sub[:, :, 8:16] = sub[:, :, 8:16] * flow_scale
+        bg_off = -0.03 + 0.08 * torch.rand((k, 1, 1), generator=aug_gen, device=dev)
+        sub[:, :, 8:12] = (sub[:, :, 8:12] + bg_off).clamp_min(0.0)
+        # direction histogram: simplex-preserving noise on has_flow frames only
+        has_flow = sub[:, :, 23] > 0.5
+        hist = sub[:, :, 16:22]
+        hist_noisy = (hist + 0.02 * torch.randn((k, T, 6), generator=aug_gen, device=dev)).clamp_min(0.0)
+        hsum = hist_noisy.sum(dim=-1, keepdim=True)
+        hist_norm = torch.where(hsum > 1e-5, hist_noisy / hsum.clamp_min(1e-5), hist)
+        sub[:, :, 16:22] = torch.where(has_flow.unsqueeze(-1), hist_norm, hist)
+        # trajectory-coherent kinematic speed scale (no per-frame independent jitter)
+        s_kin = 0.90 + 0.20 * torch.rand((k, 1, 1), generator=aug_gen, device=dev)
+        sub[:, :, 24:28] = sub[:, :, 24:28] * s_kin
+        s_shape = 0.90 + 0.20 * torch.rand((k, 1, 1), generator=aug_gen, device=dev)
+        sub[:, :, 28:29] = sub[:, :, 28:29] * s_shape
+        sub[:, :, 29:30] = (sub[:, :, 29:30] * s_shape).clamp_min(0.0)
+        bx[do_aug] = sub
+
+    do_drop = torch.rand((B,), generator=aug_gen, device=dev) < 0.30
+    if do_drop.any():
+        k = int(do_drop.sum())
+        t1 = torch.randint(2, 14, (k,), generator=aug_gen, device=dev)
+        drop_ts = [t1]
+        second = torch.rand((k,), generator=aug_gen, device=dev) < 0.5
+        if second.any():
+            t2 = torch.randint(2, 14, (k,), generator=aug_gen, device=dev)
+            t2 = torch.where(second, t2, t1)
+            drop_ts.append(t2)
+        # Move small dropped slice to CPU once to avoid ~150 scalar CUDA syncs/batch
+        bx_cpu = bx[do_drop].detach().cpu().numpy()
+        bm_cpu = bm[do_drop].detach().cpu().numpy()
+        drop_np = [t.detach().cpu().numpy() for t in drop_ts]
+        for r in range(k):
+            ts = sorted({int(arr[r]) for arr in drop_np})
+            for t in ts:
+                if (not bm_cpu[r, t]) or (bx_cpu[r, t, 31] <= 0.0):
+                    continue
+                bm_cpu[r, t] = False
+                t_next = None
+                for cand in range(t + 1, T):
+                    if bm_cpu[r, cand] and bx_cpu[r, cand, 31] > 0.0:
+                        t_next = cand
+                        break
+                if t_next is None:
+                    continue
+                g1 = float(min(12.0, max(0.0, bx_cpu[r, t, 31])))
+                g2 = float(min(12.0, max(0.0, bx_cpu[r, t_next, 31])))
+                g_sum = float(min(12.0, max(1.0, g1 + g2)))
+                tot_dx = float(bx_cpu[r, t, 24]) * g1 + float(bx_cpu[r, t_next, 24]) * g2
+                tot_dy = float(bx_cpu[r, t, 25]) * g1 + float(bx_cpu[r, t_next, 25]) * g2
+                nx = tot_dx / g_sum
+                ny = tot_dy / g_sum
+                bx_cpu[r, t_next, 24] = nx
+                bx_cpu[r, t_next, 25] = ny
+                bx_cpu[r, t_next, 26] = math.hypot(nx, ny)
+                bx_cpu[r, t_next, 31] = g_sum
+                bx_cpu[r, t_next, 22] = g_sum / 12.0
+        bx[do_drop] = torch.from_numpy(bx_cpu).to(dev)
+        bm[do_drop] = torch.from_numpy(bm_cpu).to(dev)
+    return bx, bm
+
+
 def train_v8_member(
     x_tr: torch.Tensor,
     m_tr: torch.Tensor,
@@ -91,6 +187,7 @@ def train_v8_member(
     device: torch.device,
     epochs: int = 45,
     batch_size: int = 64,
+    physics_aug: bool = False,
 ) -> WaterMotionStdKinTCN:
     torch.manual_seed(seed)
     model = WaterMotionStdKinTCN(
@@ -144,30 +241,33 @@ def train_v8_member(
             bm = m_d[idx].clone()
             bw = sw_d[idx]
 
-            # 1. Channel-proportional jitter (never swamps tiny ch 24..26 speed!)
-            do_aug = torch.rand((len(bx),), generator=aug_gen, device=device) < 0.50
-            if do_aug.any():
-                k_aug = int(do_aug.sum())
-                noise = torch.randn((k_aug, 16, 31), generator=aug_gen, device=device) * (0.06 * ch_std)
-                bx[do_aug, :, :31] = bx[do_aug, :, :31] + noise
-                # 2. Water-wave background shimmer on raw/bg optical flow (ch 0..14), leaving excess ch 15 & kin untouched
-                shimmer = 0.75 + 0.60 * torch.rand((k_aug, 1, 1), generator=aug_gen, device=device)
-                bx[do_aug, :, :15] = bx[do_aug, :, :15] * shimmer
+            if physics_aug:
+                bx, bm = apply_physics_preserving_aug(bx, bm, aug_gen)
+            else:
+                # 1. Channel-proportional jitter (never swamps tiny ch 24..26 speed!)
+                do_aug = torch.rand((len(bx),), generator=aug_gen, device=device) < 0.50
+                if do_aug.any():
+                    k_aug = int(do_aug.sum())
+                    noise = torch.randn((k_aug, 16, 31), generator=aug_gen, device=device) * (0.06 * ch_std)
+                    bx[do_aug, :, :31] = bx[do_aug, :, :31] + noise
+                    # 2. Water-wave background shimmer on raw/bg optical flow (ch 0..14), leaving excess ch 15 & kin untouched
+                    shimmer = 0.75 + 0.60 * torch.rand((k_aug, 1, 1), generator=aug_gen, device=device)
+                    bx[do_aug, :, :15] = bx[do_aug, :, :15] * shimmer
 
-            # 3. Submersion / splash dropout (1-2 intermediate frames on 30% of samples)
-            do_drop = torch.rand((len(bx),), generator=aug_gen, device=device) < 0.30
-            if do_drop.any():
-                k_drop = int(do_drop.sum())
-                bm_sub = bm[do_drop]
-                rows = torch.arange(k_drop, device=device)
-                t1 = torch.randint(2, 14, (k_drop,), generator=aug_gen, device=device)
-                bm_sub[rows, t1] = False
-                if k_drop > 0:
-                    second = torch.rand((k_drop,), generator=aug_gen, device=device) < 0.5
-                    if second.any():
-                        t2 = torch.randint(2, 14, (int(second.sum()),), generator=aug_gen, device=device)
-                        bm_sub[rows[second], t2] = False
-                bm[do_drop] = bm_sub
+                # 3. Submersion / splash dropout (1-2 intermediate frames on 30% of samples)
+                do_drop = torch.rand((len(bx),), generator=aug_gen, device=device) < 0.30
+                if do_drop.any():
+                    k_drop = int(do_drop.sum())
+                    bm_sub = bm[do_drop]
+                    rows = torch.arange(k_drop, device=device)
+                    t1 = torch.randint(2, 14, (k_drop,), generator=aug_gen, device=device)
+                    bm_sub[rows, t1] = False
+                    if k_drop > 0:
+                        second = torch.rand((k_drop,), generator=aug_gen, device=device) < 0.5
+                        if second.any():
+                            t2 = torch.randint(2, 14, (int(second.sum()),), generator=aug_gen, device=device)
+                            bm_sub[rows[second], t2] = False
+                    bm[do_drop] = bm_sub
 
             opt.zero_grad(set_to_none=True)
             wl, fl = model(bx, bm)
@@ -228,6 +328,7 @@ def fit_semantic_l2norm_weighted(x_tr: np.ndarray, y_tr: np.ndarray, sw_tr: np.n
         b_scaled = lin.bias - (lin.weight.squeeze(0) * torch.from_numpy(mu / sd)).sum()
         clf.head.weight.copy_(w_scaled.unsqueeze(0))
         clf.head.bias.copy_(b_scaled)
+        clf.target_norm.fill_(mean_norm)
     clf.eval()
     return clf
 

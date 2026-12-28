@@ -303,8 +303,11 @@ class JointScorer:
             from drone_rescue.tracking.v3 import V3TrackManager
             fps = 30 / motion_frame_scale
             manager = V3TrackManager(fps=fps, stage=stage, min_hits=1, max_area_ratio=3.)
+            self.camera_shifts = manager.camera_shifts
             self.sample_clock = {}
             self.trace_tracking = []
+        else:
+            self.camera_shifts = None
         histories = {}
         patches = {}
         prev_poses = {}
@@ -440,6 +443,9 @@ class JointScorer:
             if self.diagnostics is not None:
                 trace["evidence"] = self.diagnostics
                 self.diagnostics = None
+            if getattr(self, "camera_shifts", None):
+                trace["camera_shifts"] = {str(k): [float(v[0]), float(v[1])] for k, v in self.camera_shifts.items()}
+                self.camera_shifts = None
         return trace
 
     def _score_frame(self, frame, index, tracks, histories,

@@ -1,0 +1,2087 @@
+{
+  "schema_version": "dual_v11_stage2_e2e_v1",
+  "generated_at": "2026-12-28T03:00:42.725819+00:00",
+  "runtime_seconds": 1691.0,
+  "model_tag": "b1_phys_v11",
+  "weights": {
+    "tcn_surface_aerial": "batch2_oof_folds/fold_k (B1 physics aug)",
+    "normality": "dual_v10/oof_folds/fold_k (V10)",
+    "semantic_cache": "dual_v10/r6_r8_e2e/caches (frozen V10)",
+    "cv_policy": "logit p=1.0 b=0.35 (C6)"
+  },
+  "extract_seconds": {
+    "ud_04": 147.42,
+    "ud_09": 74.13,
+    "ud_12": 103.22,
+    "ub7_07": 74.33,
+    "ub7_08": 159.02,
+    "ub7_02": 291.04,
+    "ud_01": 162.82,
+    "ud_02": 241.15,
+    "ub7_01": 118.72,
+    "ub8_01": 64.53,
+    "ub8_02": 115.25,
+    "ub8_05": 32.93,
+    "ub8_06": 41.63
+  },
+  "nested_platt_params": {
+    "v10_balanced_a075": [
+      [
+        0.75,
+        0.12878,
+        0.7774,
+        0.30905
+      ],
+      [
+        0.75,
+        0.44448,
+        0.83251,
+        0.43767
+      ],
+      [
+        0.75,
+        -0.05314,
+        0.75642,
+        0.31126
+      ],
+      [
+        0.75,
+        0.34983,
+        0.75,
+        0.3291
+      ],
+      [
+        0.75,
+        0.16702,
+        0.82359,
+        0.32569
+      ]
+    ],
+    "prior_corr_a020": [
+      [
+        0.39669,
+        -0.27825,
+        0.77736,
+        0.00442
+      ],
+      [
+        0.46695,
+        -0.09285,
+        0.83246,
+        0.13306
+      ],
+      [
+        0.47613,
+        -0.36226,
+        0.75665,
+        0.00882
+      ],
+      [
+        0.43427,
+        -0.16858,
+        0.70997,
+        0.01035
+      ],
+      [
+        0.39028,
+        -0.25567,
+        0.82348,
+        0.02345
+      ]
+    ]
+  },
+  "arms": {
+    "V10_raw_mult_baseline": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 572,
+          "false_per_minute": 71.81,
+          "wrong_target": 213,
+          "outside": 359,
+          "duplicate": 138
+        },
+        "red": {
+          "hits": 8,
+          "events": 11,
+          "recall": 0.7273,
+          "false_alerts": 43,
+          "false_per_minute": 5.398,
+          "wrong_target": 18,
+          "outside": 25,
+          "duplicate": 5
+        }
+      },
+      "tier1_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 260,
+          "false_per_minute": 97.419,
+          "wrong_target": 82,
+          "outside": 178,
+          "duplicate": 50
+        },
+        "red": {
+          "hits": 4,
+          "events": 6,
+          "recall": 0.6667,
+          "false_alerts": 13,
+          "false_per_minute": 4.871,
+          "wrong_target": 7,
+          "outside": 6,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "yellow_fa": 88,
+        "red_fa": 1,
+        "submersion_yellow_fa": 1,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 8,
+        "tier1_red_hits": 4,
+        "median_yellow_latency_s": 0.9,
+        "median_red_latency_s": 15.71
+      },
+      "per_video": {
+        "ud_04": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 42,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ud_09": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 48,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_12": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 92,
+          "red_fa": 7,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ub7_07": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 37,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ub7_08": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 41,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 2,
+          "submersion_red_alerts": 0
+        },
+        "ub7_02": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 37,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_01": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 172,
+          "red_fa": 27,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_02": {
+          "yellow_hits": 3,
+          "red_hits": 2,
+          "yellow_fa": 52,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 19,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 3,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_02": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 10,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_05": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_06": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 13,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        }
+      }
+    },
+    "S2_raw_mult": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 584,
+          "false_per_minute": 73.317,
+          "wrong_target": 222,
+          "outside": 362,
+          "duplicate": 147
+        },
+        "red": {
+          "hits": 7,
+          "events": 11,
+          "recall": 0.6364,
+          "false_alerts": 50,
+          "false_per_minute": 6.277,
+          "wrong_target": 23,
+          "outside": 27,
+          "duplicate": 12
+        }
+      },
+      "tier1_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 278,
+          "false_per_minute": 104.163,
+          "wrong_target": 90,
+          "outside": 188,
+          "duplicate": 50
+        },
+        "red": {
+          "hits": 3,
+          "events": 6,
+          "recall": 0.5,
+          "false_alerts": 15,
+          "false_per_minute": 5.62,
+          "wrong_target": 7,
+          "outside": 8,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "yellow_fa": 89,
+        "red_fa": 1,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 7,
+        "tier1_red_hits": 3,
+        "median_yellow_latency_s": 0.9,
+        "median_red_latency_s": 16.43
+      },
+      "per_video": {
+        "ud_04": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 46,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_09": {
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 51,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_12": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 96,
+          "red_fa": 8,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ub7_07": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 44,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_08": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 41,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 4,
+          "submersion_red_alerts": 0
+        },
+        "ub7_02": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 39,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_01": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 172,
+          "red_fa": 30,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_02": {
+          "yellow_hits": 3,
+          "red_hits": 2,
+          "yellow_fa": 50,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 16,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 2,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_02": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 12,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_05": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_06": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 9,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        }
+      }
+    },
+    "S2_raw_logit_p10": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 594,
+          "false_per_minute": 74.572,
+          "wrong_target": 222,
+          "outside": 372,
+          "duplicate": 147
+        },
+        "red": {
+          "hits": 7,
+          "events": 11,
+          "recall": 0.6364,
+          "false_alerts": 50,
+          "false_per_minute": 6.277,
+          "wrong_target": 23,
+          "outside": 27,
+          "duplicate": 12
+        }
+      },
+      "tier1_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 286,
+          "false_per_minute": 107.161,
+          "wrong_target": 92,
+          "outside": 194,
+          "duplicate": 50
+        },
+        "red": {
+          "hits": 3,
+          "events": 6,
+          "recall": 0.5,
+          "false_alerts": 15,
+          "false_per_minute": 5.62,
+          "wrong_target": 7,
+          "outside": 8,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "yellow_fa": 93,
+        "red_fa": 1,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 7,
+        "tier1_red_hits": 3,
+        "median_yellow_latency_s": 0.9,
+        "median_red_latency_s": 16.43
+      },
+      "per_video": {
+        "ud_04": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 46,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_09": {
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 51,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_12": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 96,
+          "red_fa": 8,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ub7_07": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 48,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_08": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 45,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 4,
+          "submersion_red_alerts": 0
+        },
+        "ub7_02": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 39,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_01": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 174,
+          "red_fa": 30,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_02": {
+          "yellow_hits": 3,
+          "red_hits": 2,
+          "yellow_fa": 50,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 16,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 2,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_02": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 12,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_05": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_06": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 9,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        }
+      }
+    },
+    "S2_hyb_old_thr_mult": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 559,
+          "false_per_minute": 70.178,
+          "wrong_target": 211,
+          "outside": 348,
+          "duplicate": 140
+        },
+        "red": {
+          "hits": 5,
+          "events": 11,
+          "recall": 0.4545,
+          "false_alerts": 37,
+          "false_per_minute": 4.645,
+          "wrong_target": 17,
+          "outside": 20,
+          "duplicate": 3
+        }
+      },
+      "tier1_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 264,
+          "false_per_minute": 98.918,
+          "wrong_target": 82,
+          "outside": 182,
+          "duplicate": 48
+        },
+        "red": {
+          "hits": 2,
+          "events": 6,
+          "recall": 0.3333,
+          "false_alerts": 7,
+          "false_per_minute": 2.623,
+          "wrong_target": 4,
+          "outside": 3,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "yellow_fa": 71,
+        "red_fa": 0,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 5,
+        "tier1_red_hits": 2,
+        "median_yellow_latency_s": 0.9,
+        "median_red_latency_s": 16.43
+      },
+      "per_video": {
+        "ud_04": {
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 41,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_09": {
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 48,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_12": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 85,
+          "red_fa": 5,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ub7_07": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 36,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_08": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 54,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 4,
+          "submersion_red_alerts": 0
+        },
+        "ub7_02": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 33,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_01": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 181,
+          "red_fa": 29,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_02": {
+          "yellow_hits": 3,
+          "red_hits": 1,
+          "yellow_fa": 46,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 16,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 0,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_02": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 7,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_05": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_06": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        }
+      }
+    },
+    "S2_hyb_platt_map_mult": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 612,
+          "false_per_minute": 76.832,
+          "wrong_target": 229,
+          "outside": 383,
+          "duplicate": 148
+        },
+        "red": {
+          "hits": 7,
+          "events": 11,
+          "recall": 0.6364,
+          "false_alerts": 51,
+          "false_per_minute": 6.403,
+          "wrong_target": 23,
+          "outside": 28,
+          "duplicate": 14
+        }
+      },
+      "tier1_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 292,
+          "false_per_minute": 109.409,
+          "wrong_target": 93,
+          "outside": 199,
+          "duplicate": 50
+        },
+        "red": {
+          "hits": 3,
+          "events": 6,
+          "recall": 0.5,
+          "false_alerts": 16,
+          "false_per_minute": 5.995,
+          "wrong_target": 7,
+          "outside": 9,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "yellow_fa": 96,
+        "red_fa": 2,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 7,
+        "tier1_red_hits": 3,
+        "median_yellow_latency_s": 0.9,
+        "median_red_latency_s": 16.43
+      },
+      "per_video": {
+        "ud_04": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 55,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_09": {
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 50,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_12": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 102,
+          "red_fa": 8,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ub7_07": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 45,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_08": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 40,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 4,
+          "submersion_red_alerts": 0
+        },
+        "ub7_02": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 40,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_01": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 176,
+          "red_fa": 30,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_02": {
+          "yellow_hits": 3,
+          "red_hits": 2,
+          "yellow_fa": 53,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 22,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 0,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_02": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 14,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_05": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_06": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 9,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        }
+      }
+    },
+    "S2_hyb_tpr_mult": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 604,
+          "false_per_minute": 75.828,
+          "wrong_target": 221,
+          "outside": 383,
+          "duplicate": 147
+        },
+        "red": {
+          "hits": 8,
+          "events": 11,
+          "recall": 0.7273,
+          "false_alerts": 50,
+          "false_per_minute": 6.277,
+          "wrong_target": 21,
+          "outside": 29,
+          "duplicate": 13
+        }
+      },
+      "tier1_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 289,
+          "false_per_minute": 108.285,
+          "wrong_target": 86,
+          "outside": 203,
+          "duplicate": 49
+        },
+        "red": {
+          "hits": 4,
+          "events": 6,
+          "recall": 0.6667,
+          "false_alerts": 16,
+          "false_per_minute": 5.995,
+          "wrong_target": 7,
+          "outside": 9,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "yellow_fa": 90,
+        "red_fa": 2,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 8,
+        "tier1_red_hits": 4,
+        "median_yellow_latency_s": 0.9,
+        "median_red_latency_s": 15.71
+      },
+      "per_video": {
+        "ud_04": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 46,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_09": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 51,
+          "red_fa": 5,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_12": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 99,
+          "red_fa": 7,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ub7_07": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 43,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_08": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 50,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 4,
+          "submersion_red_alerts": 0
+        },
+        "ub7_02": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 38,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_01": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 177,
+          "red_fa": 29,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_02": {
+          "yellow_hits": 3,
+          "red_hits": 2,
+          "yellow_fa": 53,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 22,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 0,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_02": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 11,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_05": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_06": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 8,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        }
+      }
+    },
+    "S2_hyb_old_thr_logit_p10": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 562,
+          "false_per_minute": 70.555,
+          "wrong_target": 210,
+          "outside": 352,
+          "duplicate": 139
+        },
+        "red": {
+          "hits": 5,
+          "events": 11,
+          "recall": 0.4545,
+          "false_alerts": 38,
+          "false_per_minute": 4.771,
+          "wrong_target": 18,
+          "outside": 20,
+          "duplicate": 3
+        }
+      },
+      "tier1_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 267,
+          "false_per_minute": 100.042,
+          "wrong_target": 84,
+          "outside": 183,
+          "duplicate": 48
+        },
+        "red": {
+          "hits": 2,
+          "events": 6,
+          "recall": 0.3333,
+          "false_alerts": 7,
+          "false_per_minute": 2.623,
+          "wrong_target": 4,
+          "outside": 3,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "yellow_fa": 72,
+        "red_fa": 0,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 5,
+        "tier1_red_hits": 2,
+        "median_yellow_latency_s": 0.9,
+        "median_red_latency_s": 16.43
+      },
+      "per_video": {
+        "ud_04": {
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 41,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_09": {
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 48,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_12": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 85,
+          "red_fa": 5,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ub7_07": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 37,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_08": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 56,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 4,
+          "submersion_red_alerts": 0
+        },
+        "ub7_02": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 33,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_01": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 181,
+          "red_fa": 30,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_02": {
+          "yellow_hits": 3,
+          "red_hits": 1,
+          "yellow_fa": 46,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 16,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 0,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_02": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 7,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_05": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_06": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        }
+      }
+    },
+    "S2_hyb_platt_map_logit_p10": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 617,
+          "false_per_minute": 77.46,
+          "wrong_target": 229,
+          "outside": 388,
+          "duplicate": 148
+        },
+        "red": {
+          "hits": 7,
+          "events": 11,
+          "recall": 0.6364,
+          "false_alerts": 51,
+          "false_per_minute": 6.403,
+          "wrong_target": 23,
+          "outside": 28,
+          "duplicate": 14
+        }
+      },
+      "tier1_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 296,
+          "false_per_minute": 110.908,
+          "wrong_target": 95,
+          "outside": 201,
+          "duplicate": 50
+        },
+        "red": {
+          "hits": 3,
+          "events": 6,
+          "recall": 0.5,
+          "false_alerts": 16,
+          "false_per_minute": 5.995,
+          "wrong_target": 7,
+          "outside": 9,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "yellow_fa": 97,
+        "red_fa": 2,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 7,
+        "tier1_red_hits": 3,
+        "median_yellow_latency_s": 0.9,
+        "median_red_latency_s": 16.43
+      },
+      "per_video": {
+        "ud_04": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 55,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_09": {
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 50,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_12": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 102,
+          "red_fa": 8,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ub7_07": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 46,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_08": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 43,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 4,
+          "submersion_red_alerts": 0
+        },
+        "ub7_02": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 40,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_01": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 177,
+          "red_fa": 30,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_02": {
+          "yellow_hits": 3,
+          "red_hits": 2,
+          "yellow_fa": 53,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 22,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 0,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_02": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 14,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_05": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_06": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 9,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        }
+      }
+    },
+    "S2_hyb_tpr_logit_p10": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 608,
+          "false_per_minute": 76.33,
+          "wrong_target": 221,
+          "outside": 387,
+          "duplicate": 147
+        },
+        "red": {
+          "hits": 8,
+          "events": 11,
+          "recall": 0.7273,
+          "false_alerts": 51,
+          "false_per_minute": 6.403,
+          "wrong_target": 22,
+          "outside": 29,
+          "duplicate": 13
+        }
+      },
+      "tier1_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 292,
+          "false_per_minute": 109.409,
+          "wrong_target": 88,
+          "outside": 204,
+          "duplicate": 49
+        },
+        "red": {
+          "hits": 4,
+          "events": 6,
+          "recall": 0.6667,
+          "false_alerts": 16,
+          "false_per_minute": 5.995,
+          "wrong_target": 7,
+          "outside": 9,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "yellow_fa": 91,
+        "red_fa": 2,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 8,
+        "tier1_red_hits": 4,
+        "median_yellow_latency_s": 1.02,
+        "median_red_latency_s": 15.71
+      },
+      "per_video": {
+        "ud_04": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 46,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_09": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 51,
+          "red_fa": 5,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_12": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 99,
+          "red_fa": 7,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ub7_07": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 44,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_08": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 52,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 4,
+          "submersion_red_alerts": 0
+        },
+        "ub7_02": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 38,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_01": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 178,
+          "red_fa": 30,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_02": {
+          "yellow_hits": 3,
+          "red_hits": 2,
+          "yellow_fa": 53,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 22,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 0,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_02": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 11,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_05": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_06": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 8,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        }
+      }
+    },
+    "S2_hyb_fpr100_logit_p10": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 669,
+          "false_per_minute": 83.988,
+          "wrong_target": 242,
+          "outside": 427,
+          "duplicate": 153
+        },
+        "red": {
+          "hits": 8,
+          "events": 11,
+          "recall": 0.7273,
+          "false_alerts": 51,
+          "false_per_minute": 6.403,
+          "wrong_target": 22,
+          "outside": 29,
+          "duplicate": 13
+        }
+      },
+      "tier1_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 329,
+          "false_per_minute": 123.272,
+          "wrong_target": 106,
+          "outside": 223,
+          "duplicate": 50
+        },
+        "red": {
+          "hits": 4,
+          "events": 6,
+          "recall": 0.6667,
+          "false_alerts": 16,
+          "false_per_minute": 5.995,
+          "wrong_target": 7,
+          "outside": 9,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "yellow_fa": 112,
+        "red_fa": 2,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 8,
+        "tier1_red_hits": 4,
+        "median_yellow_latency_s": 1.02,
+        "median_red_latency_s": 15.71
+      },
+      "per_video": {
+        "ud_04": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 64,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_09": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 59,
+          "red_fa": 5,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_12": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 104,
+          "red_fa": 7,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ub7_07": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 49,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_08": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 53,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 4,
+          "submersion_red_alerts": 0
+        },
+        "ub7_02": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 41,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_01": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 177,
+          "red_fa": 30,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_02": {
+          "yellow_hits": 3,
+          "red_hits": 2,
+          "yellow_fa": 59,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 27,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 4,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_02": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 14,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_05": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_06": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 12,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        }
+      }
+    },
+    "S2_hyb_fpr075_logit_p10": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 582,
+          "false_per_minute": 73.066,
+          "wrong_target": 208,
+          "outside": 374,
+          "duplicate": 146
+        },
+        "red": {
+          "hits": 6,
+          "events": 11,
+          "recall": 0.5455,
+          "false_alerts": 35,
+          "false_per_minute": 4.394,
+          "wrong_target": 15,
+          "outside": 20,
+          "duplicate": 5
+        }
+      },
+      "tier1_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 283,
+          "false_per_minute": 106.037,
+          "wrong_target": 85,
+          "outside": 198,
+          "duplicate": 49
+        },
+        "red": {
+          "hits": 2,
+          "events": 6,
+          "recall": 0.3333,
+          "false_alerts": 10,
+          "false_per_minute": 3.747,
+          "wrong_target": 3,
+          "outside": 7,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "yellow_fa": 93,
+        "red_fa": 1,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 6,
+        "tier1_red_hits": 2,
+        "median_yellow_latency_s": 0.9,
+        "median_red_latency_s": 17.39
+      },
+      "per_video": {
+        "ud_04": {
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 44,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_09": {
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 51,
+          "red_fa": 3,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_12": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 101,
+          "red_fa": 4,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ub7_07": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 44,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_08": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 43,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 4,
+          "submersion_red_alerts": 0
+        },
+        "ub7_02": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 38,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_01": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 160,
+          "red_fa": 22,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_02": {
+          "yellow_hits": 3,
+          "red_hits": 2,
+          "yellow_fa": 52,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 22,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 0,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_02": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 13,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_05": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_06": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 8,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        }
+      }
+    },
+    "S2_hyb_fpr050_logit_p10": {
+      "overall_strict_iou": {
+        "yellow": {
+          "hits": 11,
+          "events": 11,
+          "recall": 1.0,
+          "false_alerts": 511,
+          "false_per_minute": 64.152,
+          "wrong_target": 195,
+          "outside": 316,
+          "duplicate": 139
+        },
+        "red": {
+          "hits": 3,
+          "events": 11,
+          "recall": 0.2727,
+          "false_alerts": 16,
+          "false_per_minute": 2.009,
+          "wrong_target": 6,
+          "outside": 10,
+          "duplicate": 2
+        }
+      },
+      "tier1_strict_iou": {
+        "yellow": {
+          "hits": 6,
+          "events": 6,
+          "recall": 1.0,
+          "false_alerts": 243,
+          "false_per_minute": 91.049,
+          "wrong_target": 80,
+          "outside": 163,
+          "duplicate": 48
+        },
+        "red": {
+          "hits": 1,
+          "events": 6,
+          "recall": 0.1667,
+          "false_alerts": 4,
+          "false_per_minute": 1.499,
+          "wrong_target": 1,
+          "outside": 3,
+          "duplicate": 0
+        }
+      },
+      "pure_negative": {
+        "yellow_fa": 73,
+        "red_fa": 0,
+        "submersion_yellow_fa": 0,
+        "submersion_red_fa": 0
+      },
+      "combined": {
+        "events": 11,
+        "yellow_hits": 11,
+        "red_hits": 3,
+        "tier1_red_hits": 1,
+        "median_yellow_latency_s": 0.9,
+        "median_red_latency_s": 16.43
+      },
+      "per_video": {
+        "ud_04": {
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 41,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_09": {
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 50,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_12": {
+          "yellow_hits": 2,
+          "red_hits": 0,
+          "yellow_fa": 83,
+          "red_fa": 2,
+          "submersion_yellow_alerts": 1,
+          "submersion_red_alerts": 0
+        },
+        "ub7_07": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 34,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_08": {
+          "yellow_hits": 2,
+          "red_hits": 1,
+          "yellow_fa": 35,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 4,
+          "submersion_red_alerts": 0
+        },
+        "ub7_02": {
+          "yellow_hits": 1,
+          "red_hits": 0,
+          "yellow_fa": 33,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_01": {
+          "yellow_hits": 1,
+          "red_hits": 1,
+          "yellow_fa": 146,
+          "red_fa": 10,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ud_02": {
+          "yellow_hits": 3,
+          "red_hits": 1,
+          "yellow_fa": 50,
+          "red_fa": 1,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub7_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 20,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_01": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 0,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_02": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 7,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_05": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        },
+        "ub8_06": {
+          "yellow_hits": 0,
+          "red_hits": 0,
+          "yellow_fa": 6,
+          "red_fa": 0,
+          "submersion_yellow_alerts": 0,
+          "submersion_red_alerts": 0
+        }
+      }
+    }
+  }
+}

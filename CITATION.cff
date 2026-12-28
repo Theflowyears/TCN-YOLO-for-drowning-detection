@@ -7,8 +7,8 @@ authors:
     name: Theflowyears
 repository-code: "https://github.com/Theflowyears/TCN-YOLO-for-drowning-detection"
 url: "https://github.com/Theflowyears/TCN-YOLO-for-drowning-detection"
-version: "2.0.0"
-date-released: "2026-12-27"
+version: "2.1.0"
+date-released: "2026-12-28"
 license: AGPL-3.0-only
 keywords:
   - drowning-detection

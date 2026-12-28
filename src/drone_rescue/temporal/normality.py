@@ -222,6 +222,7 @@ class NormalSwimAnomalyModel(nn.Module):
         *,
         ridge: float = 1e-2,
         center_quantile: float = 0.90,
+        relative_ridge: bool = False,
     ) -> dict[str, float]:
         """Calibrate Mahalanobis latent distance and anomaly sigmoid strictly on normal data."""
         was_training = self.training
@@ -239,7 +240,14 @@ class NormalSwimAnomalyModel(nn.Module):
             n = max(int(p_valid.shape[0]) - 1, 1)
             cov = (centered.T @ centered) / float(n)
             eye = torch.eye(self.latent_dim, device=cov.device, dtype=cov.dtype)
-            prec = torch.linalg.inv(cov + ridge * eye)
+            if relative_ridge:
+                # Ledoit-Wolf-style trace-scaled shrinkage: scale-invariant conditioning.
+                lam = float(max(1e-4, min(0.95, ridge)))
+                avg_var = max(float(torch.trace(cov).item()) / float(self.latent_dim), 1e-6)
+                cov_reg = (1.0 - lam) * cov + (lam * avg_var) * eye
+            else:
+                cov_reg = cov + ridge * eye
+            prec = torch.linalg.inv(cov_reg)
 
             self.latent_mean.copy_(mean.to(self.latent_mean.dtype))
             self.latent_prec.copy_(prec.to(self.latent_prec.dtype))
@@ -273,6 +281,8 @@ class NormalSwimAnomalyModel(nn.Module):
 
             return {
                 "num_windows": float(p_valid.shape[0]),
+                "cov_cond": float(torch.linalg.cond(cov_reg).item()),
+                "relative_ridge": bool(relative_ridge),
                 "recon_mean": float(r_mean.item()),
                 "recon_std": float(r_std.item()),
                 "latent_dist_mean": float(l_mean.item()),
@@ -322,8 +332,16 @@ class NormalSwimAnomalyModel(nn.Module):
         device: str | torch.device = "cpu",
         ridge: float = 1e-2,
         center_quantile: float = 0.90,
+        relative_ridge: bool = False,
+        groups: list[str] | None = None,
+        cal_holdout_frac: float = 0.0,
     ) -> dict[str, Any]:
-        """Self-contained training and calibration helper on normal-swimming windows only."""
+        """Self-contained training and calibration helper on normal-swimming windows only.
+
+        When ``cal_holdout_frac > 0`` a group-disjoint holdout (or window split if
+        fewer than 5 groups / no groups given) is reserved exclusively for
+        calibration, so AE overfitting cannot deflate the anomaly quantiles.
+        """
         torch.manual_seed(seed)
         dev = torch.device(device)
         self.to(dev)
@@ -333,10 +351,39 @@ class NormalSwimAnomalyModel(nn.Module):
             if mask is None
             else mask.to(dev, dtype=torch.bool)
         )
-        self.fit_feature_norm(x_dev, m_dev)
+        if cal_holdout_frac > 0.0:
+            if not (0.0 < cal_holdout_frac < 0.5):
+                raise ValueError("cal_holdout_frac must be in (0, 0.5)")
+            n = int(x_dev.shape[0])
+            split_gen = torch.Generator(device="cpu").manual_seed(seed + 777)
+            cal_mask = torch.zeros(n, dtype=torch.bool)
+            n_cal_groups = 0
+            uniq_groups = sorted({str(g) for g in groups}) if groups is not None else []
+            if groups is not None and len(groups) != n:
+                raise ValueError("groups must align with x")
+            if len(uniq_groups) >= 5:
+                perm_g = torch.randperm(len(uniq_groups), generator=split_gen)
+                n_cal_g = max(1, min(len(uniq_groups) - 2, int(round(len(uniq_groups) * cal_holdout_frac))))
+                cal_gset = {uniq_groups[int(i)] for i in perm_g[:n_cal_g]}
+                cal_mask = torch.tensor([str(g) in cal_gset for g in groups], dtype=torch.bool)
+                n_cal_groups = len(cal_gset)
+            else:
+                perm_w = torch.randperm(n, generator=split_gen)
+                n_cal = max(1, min(n - 2, int(round(n * cal_holdout_frac))))
+                cal_mask[perm_w[:n_cal]] = True
+            tr_idx = torch.where(~cal_mask)[0].to(dev)
+            cal_idx = torch.where(cal_mask)[0].to(dev)
+            x_tr, m_tr = x_dev[tr_idx], m_dev[tr_idx]
+            x_cal, m_cal = x_dev[cal_idx], m_dev[cal_idx]
+            self.fit_feature_norm(x_tr, m_tr)
+        else:
+            x_tr, m_tr = x_dev, m_dev
+            x_cal, m_cal = x_dev, m_dev
+            n_cal_groups = 0
+            self.fit_feature_norm(x_dev, m_dev)
 
         opt = torch.optim.AdamW(self.parameters(), lr=lr, weight_decay=1e-4)
-        n = int(x_dev.shape[0])
+        n = int(x_tr.shape[0])
         gen = torch.Generator(device="cpu").manual_seed(seed)
         loss_history: list[float] = []
 
@@ -348,7 +395,7 @@ class NormalSwimAnomalyModel(nn.Module):
             for start in range(0, n, int(batch_size)):
                 idx = perm[start : start + int(batch_size)]
                 opt.zero_grad(set_to_none=True)
-                loss = self.reconstruction_loss(x_dev[idx], m_dev[idx])
+                loss = self.reconstruction_loss(x_tr[idx], m_tr[idx])
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(self.parameters(), 2.0)
                 opt.step()
@@ -356,12 +403,16 @@ class NormalSwimAnomalyModel(nn.Module):
                 steps += 1
             loss_history.append(total_loss / max(steps, 1))
 
-        cal = self.fit_calibration(x_dev, m_dev, ridge=ridge, center_quantile=center_quantile)
+        cal = self.fit_calibration(x_cal, m_cal, ridge=ridge, center_quantile=center_quantile, relative_ridge=relative_ridge)
         return {
             "epochs": int(epochs),
             "initial_loss": loss_history[0] if loss_history else 0.0,
             "final_loss": loss_history[-1] if loss_history else 0.0,
             "calibration": cal,
+            "train_windows": int(x_tr.shape[0]),
+            "cal_windows": int(x_cal.shape[0]),
+            "cal_holdout_groups": int(n_cal_groups),
+            "relative_ridge": bool(relative_ridge),
         }
 
 

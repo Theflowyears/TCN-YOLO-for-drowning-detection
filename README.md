@@ -1,13 +1,13 @@
-# TCN-YOLO for Drowning Detection (`v2.0.0`)
+# TCN-YOLO for Drowning Detection (`v2.1.0`)
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![CI](https://github.com/Theflowyears/TCN-YOLO-for-drowning-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/Theflowyears/TCN-YOLO-for-drowning-detection/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/release-v2.0.0-brightgreen.svg)](https://github.com/Theflowyears/TCN-YOLO-for-drowning-detection/releases/tag/v2.0.0)
+[![Release](https://img.shields.io/badge/release-v2.1.0-brightgreen.svg)](https://github.com/Theflowyears/TCN-YOLO-for-drowning-detection/releases/tag/v2.1.0)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-3776ab.svg)](pyproject.toml)
 
 Official research codebase for **"Dual-Branch Motion-Semantic Visual Measurement and Regime-Adaptive Alerting for Multi-Condition Drowning Monitoring"**.
 
-> **Versioning note:** The prior single-branch release (`v1.0.0-snapshot`, September 2026) is preserved on Git tag [`v1.0.0-legacy`](https://github.com/Theflowyears/TCN-YOLO-for-drowning-detection/releases/tag/v1.0.0-legacy).
+> **Versioning note:** `v2.1.0` is a zero-retraining calibration/decision-layer iteration: all production weights are byte-identical to the frozen `v2.0.0` dual-branch baseline (SHA-256 pinned in [`v11_deployment_config.json`](results/v11_deployment_config.json)). The prior single-branch release (`v1.0.0-snapshot`, September 2026) is preserved on Git tag [`v1.0.0-legacy`](https://github.com/Theflowyears/TCN-YOLO-for-drowning-detection/releases/tag/v1.0.0-legacy).
 
 ---
 
@@ -37,6 +37,9 @@ All numbers below are exported verbatim in sanitized JSON summaries under [`resu
 | 13-long-video triple-unseen Red recall (`E0` → `E7`) | `1/6 (16.7%)` → **`4/6 (66.7%)`** (overall `6/11` → `8/11`) | [`synergy_v10_plus_report.json`](results/synergy_v10_plus_report.json) |
 | Pure-negative Red FA/min (`E0` → `E7`, real swimmers) | `1.67` → **`0.24 / min`** (`-85.7%`; `0` Red on swimmers) | [`synergy_v10_plus_report.json`](results/synergy_v10_plus_report.json) |
 | Cascaded sparse monitoring (`ρ=10%`, `640²`, `N_t=1`) | **`37.95 ms`** (`26.35 Hz`, **`1.98×`** speedup, `2.75×` fewer FLOPs) | [`tim_phase4_metrology_cascade.json`](results/tim_phase4_metrology_cascade.json) |
+| **V11 C3** logit-space CV damping (`p=1.0`, group-OOF) | **`ΔBrier +0.00653`** (95% CI `[+0.00070, +0.01286]`); ECE `0.0729` → **`0.0539`**; BalAcc `80.30%` → **`81.46%`** | [`v11_batch25_c3_ablation.json`](results/v11_batch25_c3_ablation.json) |
+| V11 pool-guarded nested Platt (pool TCN ECE) | `0.1228` → **`0.0316`** (ΔECE `+0.0912`, CI `[+0.00007, +0.09936]`); DCSW submersion FA `1/0` → **`0/0`** | [`v11_batch1_calibration_camera.json`](results/v11_batch1_calibration_camera.json) |
+| V11 honest negative: live C6 retrain re-extraction | **Rejected** — Tier-1 Red hit lost, Red FAs `50` vs. `43` → original weights retained | [`v11_stage2_live_e7_c6.json`](results/v11_stage2_live_e7_c6.json) |
 
 ---
 
@@ -47,7 +50,7 @@ All numbers below are exported verbatim in sanitized JSON summaries under [`resu
 ├── src/drone_rescue/          # Core library (tracking, temporal TCN, normality AE, MHCA, DCSW, dual fusion)
 ├── scripts/                   # Training, OOF evaluation, WiSE-FT, deduplication, and sanitized export scripts
 ├── configs/                   # Replay & research configs (dual_v10_research.json, dual_v2.json, etc.)
-├── results/                   # 12 privacy-safe, path-sanitized JSON evaluation summaries + README index
+├── results/                   # 18 privacy-safe, path-sanitized JSON evaluation summaries + README index
 ├── tests/                     # Automated unit & governance test suite
 ├── web-ui/                    # Zero-dependency offline replay viewer (public-domain US DVIDS demo clips)
 ├── docs/                      # Architecture diagram, status report, data protocols, and experiment notes
@@ -79,7 +82,11 @@ PYTHONPATH=src:. pytest -q \
   tests/test_v9_algorithms_and_pipeline.py \
   tests/test_v3_identity_votes.py \
   tests/test_v3_supervised_v4.py \
-  tests/test_v3_limitations_fixed.py
+  tests/test_v3_limitations_fixed.py \
+  tests/test_v11_batch1_fixes.py \
+  tests/test_v11_batch2_fixes.py \
+  tests/test_v11_batch25_fixes.py \
+  tests/test_v11_production_export.py
 ```
 
 For full GPU training/inference, see [`pyproject.toml`](pyproject.toml) and [`requirements-rescue-cu126.txt`](requirements-rescue-cu126.txt).
@@ -128,10 +135,10 @@ python -m http.server 8734 --directory web-ui
 
 ## 中文简介
 
-本项目为论文《面向多水域条件的双分支运动-语义视觉测量与工况自适应溺水告警方法》的官方开源代码仓库（`v2.0.0`）。系统保留轻量因果运动学主干分支（WiSE-FT YOLO26m + YOLO11s 局部复核 + 32 维波浪补偿光流描述符 + 3 种子多尺度因果 TCN + 正常游泳异常度自编码器 + 多尺度运动受限度分析器 MHCA），并引入按事件触发的 3-D 语义验证分支（双尺度 Swin3D-T + R(2+1)D-18，无独立报红权限），通过有界波浪 SNR 融合与漂移补偿潜没看门狗（DCSW）实现分级预警。
+本项目为论文《面向多水域条件的双分支运动-语义视觉测量与工况自适应溺水告警方法》的官方开源代码仓库（`v2.1.0`）。系统保留轻量因果运动学主干分支（WiSE-FT YOLO26m + YOLO11s 局部复核 + 32 维波浪补偿光流描述符 + 3 种子多尺度因果 TCN + 正常游泳异常度自编码器 + 多尺度运动受限度分析器 MHCA），并引入按事件触发的 3-D 语义验证分支（双尺度 Swin3D-T + R(2+1)D-18，无独立报红权限），通过有界波浪 SNR 融合与漂移补偿潜没看门狗（DCSW）实现分级预警。
 
-- 历史单分支快照 `v1.0.0-snapshot` 保留在标签 [`v1.0.0-legacy`](https://github.com/Theflowyears/TCN-YOLO-for-drowning-detection/releases/tag/v1.0.0-legacy)。
-- `results/` 提供 12 份脱敏后的纯数值评估汇总 JSON；出于隐私与版权保护，**不公开原始溺水事故视频、含人脸画面与训练权重**。
+- 历史单分支快照 `v1.0.0-snapshot` 保留在标签 [`v1.0.0-legacy`](https://github.com/Theflowyears/TCN-YOLO-for-drowning-detection/releases/tag/v1.0.0-legacy)；`v2.1.0` 为零重训迭代（权重与 `v2.0.0` 字节一致），核心收益：C3 logit 域交叉核验 ΔBrier `+0.00653`（CI 显著）、泳池守卫校准 ECE `0.1228→0.0316`、潜没误报清零；重训路线经实测否决并如实披露。
+- `results/` 提供 18 份脱敏后的纯数值评估汇总 JSON；出于隐私与版权保护，**不公开原始溺水事故视频、含人脸画面与训练权重**。
 
 ---
 
@@ -141,7 +148,7 @@ python -m http.server 8734 --directory web-ui
 @software{theflowyears2026tcn_yolo_drowning,
   author    = {Theflowyears},
   title     = {Dual-Branch Motion-Semantic Visual Measurement and Regime-Adaptive Alerting for Multi-Condition Drowning Monitoring},
-  version   = {2.0.0},
+  version   = {2.1.0},
   year      = {2026},
   url       = {https://github.com/Theflowyears/TCN-YOLO-for-drowning-detection}
 }

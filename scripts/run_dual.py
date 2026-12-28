@@ -45,6 +45,8 @@ def join(a,b,policy,context=True,v10_options=None):
         for flag in ('confinement_aware','water_adaptive','decouple_fast_review','passive_dual_confirm'):
             if flag in v10_options:
                 kwargs[flag]=bool(v10_options[flag])
+    if a and a.get('camera_shifts'):
+        kwargs['camera_shifts'] = {int(k): (float(v[0]), float(v[1])) for k, v in a['camera_shifts'].items()}
     def decision(x,y,internal=False):
         return decide(associate(x,y),meta['fps'],meta['frame_count'],policy,
                       semantic_internal=internal,vessel_context=context,**kwargs)

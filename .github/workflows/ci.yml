@@ -45,4 +45,8 @@ jobs:
             tests/test_v9_algorithms_and_pipeline.py \
             tests/test_v3_identity_votes.py \
             tests/test_v3_supervised_v4.py \
-            tests/test_v3_limitations_fixed.py
+            tests/test_v3_limitations_fixed.py \
+            tests/test_v11_batch1_fixes.py \
+            tests/test_v11_batch2_fixes.py \
+            tests/test_v11_batch25_fixes.py \
+            tests/test_v11_production_export.py

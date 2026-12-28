@@ -74,6 +74,36 @@ EXPORTS: list[tuple[str, str, str]] = [
         "phase_d_yolo_dedup.json",
         "YOLO training manifest SHA-256 deduplication audit",
     ),
+    (
+        "outputs/experiments/dual_v11/batch1_report.json",
+        "v11_batch1_calibration_camera.json",
+        "V11 Batch 1: pool-guarded nested Platt calibration, camera-shift registry & DCSW wiring",
+    ),
+    (
+        "outputs/experiments/dual_v11/operating_point_report.json",
+        "v11_operating_point_replay.json",
+        "V11 Phase B: leak-free pool-hybrid operating-point frozen 13-video replay sweep",
+    ),
+    (
+        "outputs/experiments/dual_v11/batch2_oof_report.json",
+        "v11_batch2_retrain_oof.json",
+        "V11 Batch 2: physics-augmented retraining group-OOF ablation (no significant gain)",
+    ),
+    (
+        "outputs/experiments/dual_v11/batch25_oof_report.json",
+        "v11_batch25_c3_ablation.json",
+        "V11 Batch 2.5: C3 logit-space cross-verification damping ablation (ΔBrier +0.00653, CI-proven)",
+    ),
+    (
+        "outputs/experiments/dual_v11/e2e_stage2/e2e_stage2_report.json",
+        "v11_stage2_live_e7_c6.json",
+        "V11 Stage 2: live 13-video E7 re-extraction rejecting the C6 retrained weights",
+    ),
+    (
+        "outputs/experiments/dual_v11/production_final/v11_deployment_config.json",
+        "v11_deployment_config.json",
+        "V11 final production deployment config (C3 winner, full-fit Platt maps, CV policy, weight SHA-256)",
+    ),
 ]
 
 _ROOT_PATTERNS = [

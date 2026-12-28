@@ -1,18 +1,27 @@
 """Research K8. Confirm a small weak proposal before giving it a new track."""
+import math
+
 from .geometry import iou
 from .v3 import V3TrackManager
 
 
 class WeakStartManager(V3TrackManager):
-    def __init__(self, fps):
+    def __init__(self, fps, *, sample_hz=None):
         super().__init__(fps, 'K5')
+        if sample_hz is not None and (not math.isfinite(sample_hz) or sample_hz <= 0):
+            raise ValueError('invalid sample_hz')
+        effective_hz = min(float(fps), 10.0) if sample_hz is None else float(sample_hz)
+        self.sample_hz = effective_hz
+        self._step_dt = 1.0 / effective_hz
         self.pending = []
         self.supported = []
 
     def update(self, detections, frame_index, *, low_confidence=(), frame=None,
                timestamp=None, exclude_boxes=()):
         stamp = frame_index/self.fps if timestamp is None else float(timestamp)
-        prior = self.pending if self.last_time is not None and .05-1e-6 <= stamp-self.last_time <= .15+1e-6 else []
+        min_dt = 0.5 * self._step_dt - 1e-6
+        max_dt = 1.5 * self._step_dt + 1e-6
+        prior = self.pending if self.last_time is not None and min_dt <= stamp-self.last_time <= max_dt else []
         weak = list(low_confidence)
         active = [t for t in self.active_tracks() if stamp-t.observed_at <= .400001]
         edges = [[j for j,d in enumerate(weak) if d.class_id == old.class_id and iou(old.bbox,d.bbox) >= .30]

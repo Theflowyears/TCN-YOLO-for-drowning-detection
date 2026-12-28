@@ -126,6 +126,14 @@ class VideoClipClassifier(nn.Module):
         self.dilations = (1,)
         self.head = nn.Linear(feature_dim, 1)
         self.register_buffer("logit_bias", torch.zeros(1))
+        self.register_buffer("target_norm", torch.zeros(1))
+
+    def _load_from_state_dict(self, state_dict, prefix, local_metadata, strict, missing_keys, unexpected_keys, error_msgs):
+        super()._load_from_state_dict(state_dict, prefix, local_metadata, strict, missing_keys, unexpected_keys, error_msgs)
+        tn_key = f"{prefix}target_norm"
+        if tn_key in missing_keys:
+            missing_keys.remove(tn_key)
+            self.target_norm.zero_()
 
     def forward(self, x: torch.Tensor, mask: torch.Tensor | None = None) -> tuple[torch.Tensor, torch.Tensor]:
         """Return (window_logits [B, 2], frame_logits [B, T, 2]) from last valid embedding."""
@@ -134,6 +142,10 @@ class VideoClipClassifier(nn.Module):
             mask = torch.ones((batch, steps), dtype=torch.bool, device=x.device)
         idx = (mask.sum(dim=1) - 1).clamp_min(0)
         feat = x[torch.arange(batch, device=x.device), idx]
+        if float(self.target_norm.item()) > 0.0:
+            norms = feat.norm(dim=-1, keepdim=True)
+            scale = torch.where(norms > 1e-6, self.target_norm / norms.clamp_min(1e-6), torch.ones_like(norms))
+            feat = feat * scale
         logit = self.head(feat).squeeze(-1) + self.logit_bias
         window_logits = torch.stack((torch.zeros_like(logit), logit), dim=-1)
         frame_logits = window_logits.unsqueeze(1).expand(-1, steps, -1).masked_fill(~mask.unsqueeze(-1), 0.0)

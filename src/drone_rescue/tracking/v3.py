@@ -143,8 +143,11 @@ class V3Track(Track):
             noise = np.diag(np.tile(value[2:],2)*[.12,.12,.18,.18])**2
             gain = np.linalg.solve(self.covariance[:4,:4]+noise,self.covariance[:4]).T
             self.state += gain@(value-self.state[:4])
-            self.covariance -= gain@self.covariance[:4]
-            self.velocity = tuple((np.array(centroid(detection.bbox))-centroid(self.bbox))/(index-self.last_index))
+            ik = np.eye(8)
+            ik[:, :4] -= gain
+            self.covariance = ik @ self.covariance @ ik.T + gain @ noise @ gain.T
+            self.covariance = 0.5 * (self.covariance + self.covariance.T)
+            self.velocity = (float(self.state[4]), float(self.state[5]))
         else:
             self.state[:4] = value
             self.covariance = np.diag(np.tile(value[2:],4)*[.12,.12,.18,.18,2,2,.4,.4])**2
@@ -231,6 +234,8 @@ class V3TrackManager(TrackManager):
         self.last_frame=-1
         self.background=None
         self.camera=dict(applied=False,reason='disabled')
+        self.last_camera_shift = (0.0, 0.0)
+        self.camera_shifts: dict[int, tuple[float, float]] = {}
         self.retired=[]
         self.duplicates=0
         self.unassigned_boxes=[]
@@ -278,6 +283,9 @@ class V3TrackManager(TrackManager):
             boxes=[d.bbox for d in (*detections,*low_confidence)]+list(exclude_boxes)
             bg=_background(frame,boxes) if frame is not None else None
             matrix,self.camera=_camera(self.background if dt<=.4+EPS else None,bg)
+            shift = (float(matrix[0, 2]), float(matrix[1, 2])) if matrix is not None else (0.0, 0.0)
+            self.last_camera_shift = shift
+            self.camera_shifts[int(frame_index)] = shift
             self.background=bg
         for t in tracks+self.retired:
             t.predict(dt,matrix)
@@ -333,4 +341,54 @@ class V3TrackManager(TrackManager):
             t.observe(d,stamp,frame_index,h,False)
             self._tracks[key]=t
         return [t for t in self.active_tracks() if t.hits>=self.min_hits]
+
+
+def estimate_camera_shifts_for_video(
+    video_path,
+    *,
+    start_frame: int = 0,
+    end_frame: int | None = None,
+    sample_hz: float = 10.0,
+    boxes_by_frame: dict[int, list] | None = None,
+) -> dict[int, tuple[float, float]]:
+    """Estimate per-frame normalized camera shifts [dx, dy] over a video clip sequentially."""
+    if not math.isfinite(sample_hz) or sample_hz <= 0:
+        raise ValueError("sample_hz must be positive and finite")
+    cap = cv2.VideoCapture(str(video_path))
+    try:
+        fps = cap.get(cv2.CAP_PROP_FPS)
+        if not cap.isOpened() or not 0 < fps < float("inf"):
+            raise ValueError(f"video unreadable or lacks fps: {video_path}")
+        total_fc = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        if start_frame < 0 or (end_frame is not None and end_frame <= start_frame):
+            raise ValueError("invalid video interval")
+        if start_frame and not cap.set(cv2.CAP_PROP_POS_FRAMES, start_frame):
+            raise ValueError(f"cannot seek to frame {start_frame}")
+        frame_limit = (total_fc - start_frame) if end_frame is None else (end_frame - start_frame)
+        sampling_interval = max(1.0, fps / sample_hz)
+        shifts: dict[int, tuple[float, float]] = {}
+        prev_bg = None
+        prev_stamp = None
+        sample_index = 0
+        boxes = boxes_by_frame or {}
+        for clip_idx in range(frame_limit):
+            ok, frame = cap.read()
+            if not ok:
+                break
+            is_sample = clip_idx == round(sample_index * sampling_interval)
+            if is_sample:
+                sample_index += 1
+            if not is_sample and clip_idx not in boxes:
+                continue
+            stamp = clip_idx / fps
+            dt = 0.0 if prev_stamp is None else stamp - prev_stamp
+            bg = _background(frame, boxes.get(clip_idx, ()))
+            matrix, info = _camera(prev_bg if dt <= 0.4 + EPS else None, bg)
+            shift = (float(matrix[0, 2]), float(matrix[1, 2])) if matrix is not None else (0.0, 0.0)
+            shifts[clip_idx] = shift
+            prev_bg = bg
+            prev_stamp = stamp
+        return shifts
+    finally:
+        cap.release()
 

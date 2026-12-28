@@ -86,6 +86,8 @@ def extract(cfg,branch,items,device='cuda:0',*,stage=None,save=None):
         result=model.score_video(Path(row['video']),start_frame=row['start_frame'],end_frame=row['end_frame'],
             sample_hz=10,max_age=14,batch_size=4,include_boxes=True)
         rows.append(dict(**row,fps=result['fps'],frame_count=result['frame_count'],evidence=result['evidence']))
+        if 'camera_shifts' in result:
+            rows[-1]['camera_shifts'] = result['camera_shifts']
         if stage:
             rows[-1]['tracking']=model.trace_tracking
             if save:

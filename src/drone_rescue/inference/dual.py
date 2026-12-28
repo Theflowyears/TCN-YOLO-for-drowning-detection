@@ -32,11 +32,17 @@ def grid():
     return [DualPolicy(*p) for p in product((.55,.60,.65),(.80,.85,.90),(.75,.80,.85),(.6,.7,.8),(8,10))]
 
 
-def fuse(a,b,weight):
+def fuse(a,b,weight,*,eps: float = 1e-3):
     def logit(p):
-        p = max(.001,min(.999,p))
+        p = max(eps,min(1.0-eps,p))
         return math.log(p/(1-p))
     return 1/(1+math.exp(-weight*logit(a)-(1-weight)*logit(b)))
+
+
+def _logit_damp(p: float, penalty: float) -> float:
+    """Bayesian log-odds penalty: constant evidence shift regardless of p."""
+    p_c = max(1e-6, min(1.0 - 1e-6, float(p)))
+    return 1.0 / (1.0 + math.exp(-(math.log(p_c / (1.0 - p_c)) - penalty)))
 
 
 def _adaptive_weight(a: dict | None, default_weight: float) -> float:
@@ -172,10 +178,15 @@ class CrossVerifyPolicy:
     normal_damping: float = .55
     passive_guard: bool = True
     semantic_person_fallback: bool = False
+    damping_mode: str = "multiplicative"
+    normal_logit_penalty: float = 1.5
+    borderline_logit_penalty: float = 0.35
 
     def __post_init__(self):
         if not (0. <= self.anomaly_veto < self.anomaly_confirm <= self.anomaly_unknown_yellow <= 1.
-                and 0. < self.normal_damping <= 1.):
+                and 0. < self.normal_damping <= 1.
+                and self.damping_mode in ("multiplicative", "logit")
+                and self.normal_logit_penalty >= 0. and self.borderline_logit_penalty >= 0.):
             raise ValueError("unsupported cross-verification policy")
 
 
@@ -201,10 +212,13 @@ def cross_verify_motion(
             return dict(effective_risk=pa, allow_solo_red=True, allow_fast_red=True,
                         force_yellow_review=True, suppressed_by_normality=False, quadrant='passive_guarded')
         if anomaly < cv.anomaly_veto:
-            return dict(effective_risk=pa * cv.normal_damping, allow_solo_red=False, allow_fast_red=False,
+            eff = _logit_damp(pa, cv.normal_logit_penalty) if cv.damping_mode == 'logit' else pa * cv.normal_damping
+            return dict(effective_risk=eff, allow_solo_red=False, allow_fast_red=False,
                         force_yellow_review=False, suppressed_by_normality=True, quadrant='normal_swim_suppressed')
         alpha = (anomaly - cv.anomaly_veto) / max(cv.anomaly_confirm - cv.anomaly_veto, 1e-6)
-        return dict(effective_risk=pa * (.85 + .15 * alpha), allow_solo_red=False, allow_fast_red=True,
+        eff = (_logit_damp(pa, cv.borderline_logit_penalty * (1.0 - alpha)) if cv.damping_mode == 'logit'
+               else pa * (.85 + .15 * alpha))
+        return dict(effective_risk=eff, allow_solo_red=False, allow_fast_red=True,
                     force_yellow_review=False, suppressed_by_normality=False, quadrant='borderline_needs_video')
     if anomaly >= cv.anomaly_unknown_yellow:
         return dict(effective_risk=pa, allow_solo_red=False, allow_fast_red=False,
@@ -220,7 +234,10 @@ def decide(pairs,fps,count,policy=DualPolicy(),*,semantic_internal=False,vessel_
            camera_shifts: dict[int, tuple[float, float]] | None = None,
            water_adaptive: bool = False,
            decouple_fast_review: bool = False,
-           passive_dual_confirm: bool = False):
+           passive_dual_confirm: bool = False,
+           fast_branch_min: float = 0.75,
+           decouple_semantic_min: float = 0.80,
+           passive_semantic_min: float = 0.85):
     if not math.isfinite(fps) or fps<=0 or count<=0:
         raise ValueError("invalid video timing")
     states=defaultdict(State)
@@ -228,11 +245,33 @@ def decide(pairs,fps,count,policy=DualPolicy(),*,semantic_internal=False,vessel_
     watchdog = SubmersionWatchdog(submersion) if (submersion is not None and submersion.enabled) else None
     frame_obs_buf: list[dict] = []
     cur_frame: int | None = None
+    prev_wd_frame: int | None = None
+    sorted_cam_frames = sorted(camera_shifts) if camera_shifts else []
+
+    def _sum_camera_shift(target_frame: int) -> tuple[float, float]:
+        nonlocal prev_wd_frame
+        if not camera_shifts:
+            prev_wd_frame = target_frame
+            return (0.0, 0.0)
+        if prev_wd_frame is None:
+            shift = camera_shifts.get(target_frame, (0.0, 0.0))
+            prev_wd_frame = target_frame
+            return (float(shift[0]), float(shift[1]))
+        sx = sy = 0.0
+        for cf in sorted_cam_frames:
+            if prev_wd_frame < cf <= target_frame:
+                dx, dy = camera_shifts[cf]
+                sx += float(dx)
+                sy += float(dy)
+            elif cf > target_frame:
+                break
+        prev_wd_frame = target_frame
+        return (sx, sy)
 
     def flush_watchdog(frame_idx: int) -> None:
         if watchdog is None:
             return
-        shift = (camera_shifts or {}).get(frame_idx, (0.0, 0.0))
+        shift = _sum_camera_shift(frame_idx)
         a_entries = [x for x in frame_obs_buf if x["track"].startswith("A:")]
         filtered_buf = []
         for x in frame_obs_buf:
@@ -251,7 +290,7 @@ def decide(pairs,fps,count,policy=DualPolicy(),*,semantic_internal=False,vessel_
             return
         step = max(1, int(round(fps / 10.0)))
         for gf in range(from_frame + step, to_frame, step):
-            shift = (camera_shifts or {}).get(gf, (0.0, 0.0))
+            shift = _sum_camera_shift(gf)
             events.extend(watchdog.step(gf, gf / fps, [], camera_shift=shift))
             if not (watchdog._active or watchdog._watching):
                 break
@@ -340,14 +379,14 @@ def decide(pairs,fps,count,policy=DualPolicy(),*,semantic_internal=False,vessel_
             high=valid_b and pb>=policy.solo
         elif cv_res:
             high=high and cv_res['allow_solo_red']
-        fast=verified and valid_b and min(pa,pb)>=.75 and joint>=policy.fast
+        fast=verified and valid_b and min(pa,pb)>=fast_branch_min and joint>=policy.fast
         if cv_res:
             fast=fast and cv_res['allow_fast_red']
         fast_review_decoupled=(
             decouple_fast_review
             and a is not None and not verified and a.get('reason')=='unverified_person'
             and a.get('valid_steps',0)>=8 and not a.get('ambiguous',False)
-            and b is not None and status=='stable' and valid_b and pb>=.80
+            and b is not None and status=='stable' and valid_b and pb>=decouple_semantic_min
         )
         obs_risk=joint
         if fast_review_decoupled:
@@ -360,7 +399,7 @@ def decide(pairs,fps,count,policy=DualPolicy(),*,semantic_internal=False,vessel_
             if progressing_flag and (pa_fast_raw<.90 or strong_prog):
                 pa_fast=pa_fast*.75
             joint_fast=fuse(pa_fast,pb,w_fuse)
-            fast=allow_fast_cv and min(pa_fast,pb)>=.75 and joint_fast>=policy.fast
+            fast=allow_fast_cv and min(pa_fast,pb)>=fast_branch_min and joint_fast>=policy.fast
             obs_risk=joint_fast
         if vessel_context and a and a.get('vessel'):
             fast=False
@@ -374,7 +413,7 @@ def decide(pairs,fps,count,policy=DualPolicy(),*,semantic_internal=False,vessel_
             and a.get('reason') not in ('weak_only','unconfirmed')
             and not progressing_flag
             and (low_motion_val or confined_flag)
-            and b is not None and status=='stable' and valid_b and pb>=.85
+            and b is not None and status=='stable' and valid_b and pb>=passive_semantic_min
             and not (vessel_context and a.get('vessel'))
         )
         s.votes.append((t,suspect,high,fast,motion_yellow))

@@ -16,6 +16,7 @@ from collections import Counter
 from datetime import datetime, timezone
 import gc
 import json
+import math
 from pathlib import Path
 import sys
 import time
@@ -91,13 +92,15 @@ def fit_continuous_platt(
     a_lo: float = 0.75,
     a_hi: float = 2.5,
     reg: float = 0.05,
+    class_balanced: bool = True,
+    prior_correct: bool = False,
 ) -> tuple[float, float]:
-    """Smooth LBFGS class-balanced Platt calibration avoiding the coarse a=0.5 clipping bug."""
+    """Smooth LBFGS Platt calibration with optional unweighted BCE and analytical prior correction."""
     dt = torch.from_numpy(np.asarray(logits, dtype=np.float32))
     yt = torch.from_numpy(np.asarray(y, dtype=np.float32))
     n_pos = max(int((y == 1).sum()), 1)
     n_neg = max(int((y == 0).sum()), 1)
-    pw = torch.tensor(float(n_neg / n_pos), dtype=torch.float32)
+    pw = torch.tensor(float(n_neg / n_pos), dtype=torch.float32) if class_balanced else None
 
     raw_a = torch.nn.Parameter(torch.tensor(0.0))  # softplus/sigmoid-mapped to [a_lo, a_hi]
     b = torch.nn.Parameter(torch.tensor(0.0))
@@ -115,6 +118,8 @@ def fit_continuous_platt(
     opt.step(closure)
     a_val = float((a_lo + (a_hi - a_lo) * torch.sigmoid(raw_a)).item())
     b_val = float(b.item())
+    if class_balanced and prior_correct:
+        b_val -= math.log(n_neg / n_pos)
     return round(a_val, 5), round(b_val, 5)
 
 
